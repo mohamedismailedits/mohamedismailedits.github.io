@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#1b1b1b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='44 26 72 96'%3E%3Crect x='44' y='26' width='72' height='96' rx='10' fill='%231b1b1b'/%3E%3Cpath fill='%23fff' d='M96.4 61.88V72.13L110.72 52.22V39.99H86.64L80.08 87.78L73.51 39.99H49.61V118.34H63.75V61.88L71.39 106.9L94.3 75.06Z M96.4 118.34H110.72V60.94L96.4 80.85Z M73.33 118.34H87.37L92.5 86.28L72.59 113.96Z'/%3E%3Ccircle fill='%23ff6a02' cx='103.26' cy='32.17' r='5.38'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Mohamed Ismail","alternateName":"محمد إسماعيل","url":"https://mohamedismailedits.github.io/","image":"https://mohamedismailedits.github.io/img/share.jpg","jobTitle":"Video Editor","email":"mailto:soom3a1@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Beni Suef","addressCountry":"EG"},"knowsAbout":["Video editing","Short-form reels","Video ads","Explainer videos","Motion graphics","Premiere Pro","After Effects"],"sameAs":["https://www.behance.net/soom3a1","https://www.linkedin.com/in/mohamed-ahmed-02a6a02a3","http://instagram.com/mohamed_ismail_vi"]}
+{"@context":"https://schema.org","@type":"Person","name":"Mohamed Ismail","alternateName":"محمد إسماعيل","url":"https://mohamedismailedits.github.io/","image":"https://mohamedismailedits.github.io/img/share.jpg","jobTitle":"Video Editor","email":"mailto:soom3a1@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Beni Suef","addressCountry":"EG"},"knowsAbout":["Video editing","Short-form reels","Video ads","Explainer videos","Motion graphics","Premiere Pro","After Effects"],"sameAs":["https://www.behance.net/soom3a1","https://www.linkedin.com/in/mohamed-ahmed-02a6a02a3","https://www.instagram.com/mohamed_ismail_vi/"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -143,6 +143,7 @@ html[dir=rtl] .ba .arrow{transform:scaleX(-1)}
 .faq details[open] summary::after{content:"–"}
 .faq details p{margin:0 0 20px;color:#d2d2d2;max-width:44em}
 .faq .more{display:inline-block;margin-top:18px}
+.about .cv{display:inline-block;margin-top:22px;font-size:17px}
 
 #contact{background:var(--acc);color:#fff}
 #contact .two{align-items:start}
@@ -158,8 +159,18 @@ textarea{min-height:120px;resize:vertical}
 form .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 form .send{display:flex;gap:10px;flex-wrap:wrap}
 form .note{font-size:13px;color:var(--mute);margin:0}
-form .err{font-size:14px;color:#ffb199;margin:0}
-form .err:empty{display:none}
+form .msg{font-size:14px;color:#ffb199;margin:0}
+form .msg.ok{color:#9fe0a6}
+form .msg:empty{display:none}
+.btn svg.i{width:22px;height:22px;flex:none}
+.ig{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:12px 26px 12px 14px;border-radius:999px;background:#fff;color:#1b1b1b;text-decoration:none;min-height:66px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+html[dir=rtl] .ig{padding:12px 14px 12px 26px}
+.ig:hover{filter:brightness(.96)}
+.ig svg{width:40px;height:40px;flex:none}
+.ig b{display:block;font-size:18px;line-height:1.3}
+.ig small{display:block;font-size:14px;color:#555}
+#contact .two > div > p.or{font-size:15px;margin-top:26px;opacity:.85}
+#contact .or + .mail{margin-top:6px}
 footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 dialog#player{border:0;padding:0;background:#111;color:var(--ink);border-radius:18px;max-width:96vw;max-height:96dvh;overflow:auto}
@@ -185,6 +196,13 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
     <path fill="#fff" d="M96.4 118.34H110.72V60.94L96.4 80.85Z"/>
     <path fill="#fff" d="M73.33 118.34H87.37L92.5 86.28L72.59 113.96Z"/>
     <circle fill="#ff6a02" cx="103.26" cy="32.17" r="5.38"/>
+  </symbol>
+  <radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285aeb"/></radialGradient>
+  <symbol id="ig" viewBox="0 0 24 24">
+    <rect width="24" height="24" rx="6" fill="url(#igg)"/>
+    <rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/>
+    <circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/>
+    <circle cx="16.3" cy="7.7" r="1.1" fill="#fff"/>
   </symbol>
 </svg>
 
@@ -272,7 +290,7 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
     <div class="grid" id="grid"></div>
     <div class="ctaline">
       <p data-t="ctaQ">عجبك الشغل؟</p>
-      <a class="btn main" href="#contact" data-t="hire2">ابدأ مشروعك</a>
+      <a class="btn main" href="https://ig.me/m/mohamed_ismail_vi" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ig"/></svg><span data-t="ctaIg">كلمني على إنستجرام</span></a>
     </div>
   </div>
 </section>
@@ -294,6 +312,7 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
         <div><i style="width:51px;height:64px"></i>4:5</div>
         <div><i style="width:96px;height:54px"></i>16:9</div>
       </div>
+      <a class="more cv" href="/cv/Mohamed-Ismail-CV-Arabic.pdf" data-arh="/cv/Mohamed-Ismail-CV-Arabic.pdf" target="_blank" rel="noopener" data-t="cvMore">حمّل الـ CV بتاعي (PDF) ←</a>
     </div>
     <ul class="svc">
       <li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="13" y="6" width="18" height="32" rx="4"/><path d="M19 18l7 4-7 4z" fill="currentColor"/></svg><div><b data-t="v1">ريلز ومحتوى قصير</b><span data-t="v1s">ريلز توك هيد بكابشن وB-roll وإيقاع لإنستجرام وتيك توك ويوتيوب شورتس.</span></div></li>
@@ -333,12 +352,14 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
   <div class="wrap two">
     <div>
       <h2 data-t="cTitle">عندك فيديو عايز تعمله؟</h2>
-      <p data-t="cBody">ابعتلي البريف وكام مرجع، وهرد عليك بخطة ومواعيد.</p>
+      <p data-t="cBody">ابعتلي على إنستجرام البريف وكام مرجع، هناك برد أسرع. والإيميل كمان شغال.</p>
+      <a class="ig" href="https://ig.me/m/mohamed_ismail_vi" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg><span><b data-t="igBtn">كلمني على إنستجرام</b><small dir="ltr">@mohamed_ismail_vi</small></span></a>
+      <p class="or" data-t="orMail">أو على الإيميل</p>
       <div class="mail"><a href="mailto:soom3a1@gmail.com" dir="ltr">soom3a1@gmail.com</a><button type="button" id="copy" data-t="copy">انسخ الإيميل</button></div>
       <div class="social">
         <a href="https://www.behance.net/soom3a1" target="_blank" rel="noopener">Behance</a>
         <a href="https://www.linkedin.com/in/mohamed-ahmed-02a6a02a3" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="http://instagram.com/mohamed_ismail_vi" target="_blank" rel="noopener">Instagram</a>
+        <a href="/cv/Mohamed-Ismail-CV-Arabic.pdf" data-arh="/cv/Mohamed-Ismail-CV-Arabic.pdf" target="_blank" rel="noopener" data-t="cvLink">الـ CV (PDF)</a>
       </div>
     </div>
     <form id="brief" novalidate>
@@ -356,19 +377,19 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
         </select>
       </label>
       <label><span data-t="fMsg">البريف</span><textarea id="f-msg" name="message" required data-tp="fMsgP" placeholder="الفيديو لإيه، وكام فيديو، ومحتاجه إمتى؟"></textarea></label>
-      <p class="err" id="err" role="alert"></p>
+      <p class="msg" id="msg" role="status"></p>
       <div class="send">
-        <button class="btn main" type="submit" data-t="send">ابعت بجيميل</button>
-        <button class="btn" type="button" id="mailapp" data-t="send2">افتح برنامج الإيميل</button>
+        <button class="btn main" type="submit"><svg class="i" aria-hidden="true"><use href="#ig"/></svg><span data-t="send">ابعت على إنستجرام</span></button>
+        <button class="btn" type="button" id="mailbtn" data-t="send2">ابعت بالإيميل</button>
       </div>
-      <p class="note" data-t="fNote">جيميل هيفتح في تاب جديدة والبريف مكتوب. وممكن تبعت على soom3a1@gmail.com على طول.</p>
+      <p class="note" data-t="fNote">إنستجرام مش بيكتب الرسالة لوحده، فالبريف بيتنسخ وانت تلصقه في الشات. والإيميل بيفتح جيميل والبريف مكتوب.</p>
     </form>
   </div>
 </section>
 
 <footer>
   <span>© 2026 Mohamed Ismail · <span data-t="foot">مونتير فيديو</span></span>
-  <a href="https://www.behance.net/soom3a1" target="_blank" rel="noopener">behance.net/soom3a1</a>
+  <span class="flinks"><a href="https://www.instagram.com/mohamed_ismail_vi/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.behance.net/soom3a1" target="_blank" rel="noopener">Behance</a></span>
 </footer>
 
 <dialog id="player" aria-labelledby="pt">
@@ -417,7 +438,10 @@ const S = {
   roleL: ['My role', 'دوري'], sndOn: ['Sound on', 'شغّل الصوت'], sndOff: ['Sound off', 'اقفل الصوت'],
   copy: ['Copy email', 'انسخ الإيميل'], copied: ['Copied', 'اتنسخ'],
   play: ['Play the video: ', 'شغّل فيديو: '],
-  err: ['Please add your name, a valid email and a short brief.', 'اكتب اسمك وإيميل صحيح وبريف قصير.']
+  err: ['Please add your name, a valid email and a short brief.', 'اكتب اسمك وإيميل صحيح وبريف قصير.'],
+  errIg: ['Please add your name and a short brief.', 'اكتب اسمك وبريف قصير.'],
+  igCopied: ['Your brief is copied. Paste it in the Instagram chat.', 'البريف اتنسخ. الصقه في شات إنستجرام.'],
+  igNoCopy: ['Instagram is open. Write your brief in the chat.', 'إنستجرام اتفتح. اكتب البريف في الشات.']
 };
 const s = k => S[k][i];
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -501,25 +525,35 @@ cp.addEventListener('click', () => {
   navigator.clipboard.writeText(ME).then(() => { cp.textContent = s('copied'); }, () => { cp.textContent = ME; });
   setTimeout(() => { cp.textContent = s('copy'); }, 2000);
 });
-const err = document.getElementById('err');
-function brief() {
+const IG = 'https://ig.me/m/mohamed_ismail_vi';
+const msg = document.getElementById('msg');
+const say = (k, ok) => { msg.textContent = s(k); msg.classList.toggle('ok', !!ok); };
+// Instagram needs a name and a brief; email also needs the sender's email
+function brief(needEmail) {
   const g = id => document.getElementById(id).value.trim();
-  const bad = ['f-name', 'f-email', 'f-msg'].find(id => !g(id) || (id === 'f-email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g(id))));
-  if (bad) { err.textContent = s('err'); document.getElementById(bad).focus(); return null; }
-  err.textContent = '';
+  const need = needEmail ? ['f-name', 'f-email', 'f-msg'] : ['f-name', 'f-msg'];
+  const bad = need.find(id => !g(id) || (id === 'f-email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g(id))));
+  if (bad) { say(needEmail ? 'err' : 'errIg'); document.getElementById(bad).focus(); return null; }
+  msg.textContent = '';
+  const mail = g('f-email');
   return {
     su: 'Video project — ' + g('f-name'),
-    body: `Name: ${g('f-name')}\nEmail: ${g('f-email')}\nProject type: ${g('f-type')}\n\n${g('f-msg')}`
+    body: `Name: ${g('f-name')}\n${mail ? `Email: ${mail}\n` : ''}Project type: ${g('f-type')}\n\n${g('f-msg')}`
   };
 }
-const mailto = b => 'mailto:' + ME + '?subject=' + encodeURIComponent(b.su) + '&body=' + encodeURIComponent(b.body);
+// Instagram cannot prefill a message: copy the brief, then open the chat
 document.getElementById('brief').addEventListener('submit', e => {
   e.preventDefault();
-  const b = brief(); if (!b) return;
-  const w = window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(ME) + '&su=' + encodeURIComponent(b.su) + '&body=' + encodeURIComponent(b.body), '_blank');
-  if (w) w.opener = null; else location.href = mailto(b);
+  const b = brief(false); if (!b) return;
+  const copied = navigator.clipboard ? navigator.clipboard.writeText(b.body) : Promise.reject();
+  const w = window.open(IG, '_blank'); if (w) w.opener = null; else location.href = IG;
+  copied.then(() => say('igCopied', true), () => say('igNoCopy', true));
 });
-document.getElementById('mailapp').addEventListener('click', () => { const b = brief(); if (b) location.href = mailto(b); });
+document.getElementById('mailbtn').addEventListener('click', () => {
+  const b = brief(true); if (!b) return;
+  const w = window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(ME) + '&su=' + encodeURIComponent(b.su) + '&body=' + encodeURIComponent(b.body), '_blank');
+  if (w) w.opener = null; else location.href = 'mailto:' + ME + '?subject=' + encodeURIComponent(b.su) + '&body=' + encodeURIComponent(b.body);
+});
 }
 </script>
 </body>
