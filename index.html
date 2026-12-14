@@ -26,6 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/img/hero/bg.webp" fetchpriority="high">
 <style>
 :root{color-scheme:dark;--bg:#1b1b1b;--bg2:#232323;--card:#2a2a2a;--ink:#f5f5f5;--mute:#a9a9a9;--line:#383838;--acc:#ff6a02;--disp:Anton,Impact,sans-serif;--body:Inter,system-ui,sans-serif}
 html[lang=ar]{--disp:Cairo,Tahoma,sans-serif;--body:Cairo,Tahoma,sans-serif}
@@ -54,6 +55,39 @@ nav .links a#lang{display:inline-flex;align-items:center;min-height:40px;padding
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;text-decoration:none;font:600 16px var(--body);border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn:hover{filter:brightness(1.1)}
+
+/* intro: the photo, with the app icons flying out from behind */
+.intro{position:relative;--ih:min(calc(100vw / 2.688),82vh);container-type:inline-size}
+.intro .scene{position:relative;height:var(--ih);overflow:hidden;background:#070707}
+.intro .scene::after{content:"";position:absolute;inset:auto 0 0;height:18%;background:linear-gradient(rgba(27,27,27,0),var(--bg));pointer-events:none;z-index:3}
+.intro .stage{position:absolute;top:0;left:50%;width:max(100%,calc(var(--ih) * 2.688));aspect-ratio:2000/744;translate:-50% 0;container-type:inline-size;animation:inZoom 1.6s cubic-bezier(.2,.7,.2,1) both}
+.intro .bgp{position:absolute;inset:0;width:100%;height:100%}
+.intro .per{position:absolute;z-index:2;height:auto;pointer-events:none}
+.intro .icons{position:absolute;inset:0;z-index:1}
+.ico{--dx:var(--dxd);position:absolute;left:var(--l);top:var(--t);width:var(--w);transform:translate(calc(var(--px,0) * var(--z) * -1.1cqw),calc(var(--py,0) * var(--z) * -.7cqw));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ico img{width:100%;height:auto;animation:fly 1.25s cubic-bezier(.17,1.18,.32,1) var(--dl) both,bob var(--bd) ease-in-out var(--bo) infinite alternate}
+@keyframes fly{from{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(var(--r0));opacity:0}14%{opacity:1}to{transform:none;opacity:1}}
+@keyframes bob{to{translate:0 calc(var(--amp) * -1);rotate:var(--rr)}}
+@keyframes inZoom{from{opacity:0;scale:1.05}}
+@keyframes iup{from{opacity:0;transform:translateY(14px)}}
+.intro.wait .stage,.intro.wait .ico img,.intro.wait .icopy>*,.intro.off .ico img{animation-play-state:paused}
+.iroles{position:absolute;z-index:4;inset-inline-start:2.5cqw;bottom:2.6cqw;margin:0;padding:0;list-style:none;font:400 max(13px,1.15cqw)/1.35 var(--body);color:#e4e4e4;text-shadow:0 1px 10px rgba(0,0,0,.8);animation:iup .9s cubic-bezier(.2,.7,.2,1) 1.1s both}
+.iroles li:first-child{color:#fff;font-weight:600}
+.itag{position:absolute;z-index:4;left:50%;translate:-50% 0;bottom:2.6cqw;margin:0;width:max-content;max-width:44cqw;text-align:center;font:500 max(11px,.8cqw)/1.45 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#f2f2f2;text-shadow:0 1px 10px rgba(0,0,0,.85);animation:iup .9s cubic-bezier(.2,.7,.2,1) 1.3s both}
+.itag span{display:block}
+html[lang=ar] .iroles{font-size:max(14px,1.3cqw)}
+html[lang=ar] .itag{letter-spacing:0;text-transform:none;font-size:max(13px,1.05cqw)}
+@media (max-width:700px){
+  .intro{--ih:74vw}
+  .ico{--dx:var(--dxm);left:var(--lm)}
+  .ico.sm{display:none}
+  .icopy{padding:12px 16px 0;text-align:center}
+  .iroles,.itag{position:static;translate:none;width:auto;max-width:none}
+  .iroles{display:flex;justify-content:center;flex-wrap:wrap;gap:0 14px;font-size:14px}
+  .itag{margin-top:4px;font-size:11.5px}
+  html[lang=ar] .itag{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.intro .stage,.ico img,.iroles,.itag{animation:none!important}.ico{transition:none}}
 
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
 .tag{color:var(--acc);font-weight:600;margin:0 0 14px;display:flex;align-items:center;gap:8px}
@@ -236,7 +270,7 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
 
 <nav>
   <div class="bar">
-    <a class="logo" href="#top"><svg><use href="#mi"/></svg>Mohamed Ismail</a>
+    <a class="logo" href="#intro"><svg><use href="#mi"/></svg>Mohamed Ismail</a>
     <div class="links">
       <a href="#featured" data-t="nFeat">Featured</a>
       <a href="#collage" data-t="nCol">Collage</a>
@@ -248,6 +282,38 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
     </div>
   </div>
 </nav>
+
+<section class="intro" id="intro" aria-label="Mohamed Ismail">
+  <div class="scene">
+    <div class="stage">
+      <img class="bgp" src="/img/hero/bg.webp" alt="Mohamed Ismail in the studio" data-ta="heroAlt" width="2000" height="744" fetchpriority="high">
+      <div class="icons" aria-hidden="true">
+      <span class="ico" style="--l:24.150%;--lm:32.225%;--t:15.995%;--w:9.200%;--dxd:21.25cqw;--dy:10.78cqw;--dxm:13.18cqw;--r0:33deg;--dl:0.25s;--z:1.6;--bd:5.4s;--amp:0.37cqw;--rr:-2.2deg;--bo:-0.2s"><img src="/img/hero/i00.webp" alt="" width="184" height="171" decoding="async"></span>
+      <span class="ico" style="--l:69.300%;--lm:60.370%;--t:15.860%;--w:8.400%;--dxd:-23.50cqw;--dy:11.10cqw;--dxm:-14.57cqw;--r0:-15deg;--dl:0.32s;--z:1.6;--bd:5.5s;--amp:0.38cqw;--rr:-2.6deg;--bo:-0.2s"><img src="/img/hero/i01.webp" alt="" width="168" height="160" decoding="async"></span>
+      <span class="ico" style="--l:17.500%;--lm:28.349%;--t:38.172%;--w:7.900%;--dxd:28.55cqw;--dy:3.10cqw;--dxm:17.70cqw;--r0:-33deg;--dl:0.38s;--z:1.6;--bd:6.1s;--amp:0.61cqw;--rr:-2.7deg;--bo:-1.2s"><img src="/img/hero/i06.webp" alt="" width="158" height="148" decoding="async"></span>
+      <span class="ico" style="--l:66.650%;--lm:58.907%;--t:39.382%;--w:7.450%;--dxd:-20.38cqw;--dy:2.73cqw;--dxm:-12.63cqw;--r0:-15deg;--dl:0.45s;--z:1.6;--bd:6.8s;--amp:0.48cqw;--rr:-2.6deg;--bo:-1.7s"><img src="/img/hero/i07.webp" alt="" width="149" height="145" decoding="async"></span>
+      <span class="ico" style="--l:81.300%;--lm:68.352%;--t:32.392%;--w:5.550%;--dxd:-34.08cqw;--dy:6.28cqw;--dxm:-21.13cqw;--r0:-16deg;--dl:0.51s;--z:1.1;--bd:5.9s;--amp:0.43cqw;--rr:-2.6deg;--bo:-0.2s"><img src="/img/hero/i04.webp" alt="" width="111" height="107" decoding="async"></span>
+      <span class="ico" style="--l:21.350%;--lm:31.192%;--t:58.871%;--w:5.500%;--dxd:25.90cqw;--dy:-3.70cqw;--dxm:16.06cqw;--r0:-26deg;--dl:0.57s;--z:1.1;--bd:5.7s;--amp:0.59cqw;--rr:2.4deg;--bo:-2.8s"><img src="/img/hero/i12.webp" alt="" width="110" height="112" decoding="async"></span>
+      <span class="ico" style="--l:82.550%;--lm:69.108%;--t:47.581%;--w:5.650%;--dxd:-35.38cqw;--dy:0.60cqw;--dxm:-21.93cqw;--r0:20deg;--dl:0.64s;--z:1.1;--bd:6.6s;--amp:0.66cqw;--rr:-1.7deg;--bo:-0.9s"><img src="/img/hero/i09.webp" alt="" width="113" height="108" decoding="async"></span>
+      <span class="ico" style="--l:17.700%;--lm:29.157%;--t:21.774%;--w:4.300%;--dxd:30.15cqw;--dy:10.90cqw;--dxm:18.69cqw;--r0:32deg;--dl:0.71s;--z:0.55;--bd:6.4s;--amp:0.48cqw;--rr:-1.7deg;--bo:-1.3s"><img src="/img/hero/i03.webp" alt="" width="86" height="80" decoding="async"></span>
+      <span class="ico" style="--l:76.900%;--lm:65.918%;--t:40.323%;--w:4.000%;--dxd:-28.90cqw;--dy:4.05cqw;--dxm:-17.92cqw;--r0:17deg;--dl:0.77s;--z:0.55;--bd:5.7s;--amp:0.37cqw;--rr:-3.0deg;--bo:-1.7s"><img src="/img/hero/i08.webp" alt="" width="80" height="78" decoding="async"></span>
+      <span class="ico" style="--l:14.000%;--lm:26.920%;--t:36.022%;--w:4.000%;--dxd:34.00cqw;--dy:5.65cqw;--dxm:21.08cqw;--r0:21deg;--dl:0.83s;--z:0.55;--bd:5.3s;--amp:0.57cqw;--rr:1.6deg;--bo:-0.3s"><img src="/img/hero/i05.webp" alt="" width="80" height="78" decoding="async"></span>
+      <span class="ico" style="--l:80.200%;--lm:68.049%;--t:61.022%;--w:3.550%;--dxd:-31.97cqw;--dy:-3.50cqw;--dxm:-19.82cqw;--r0:23deg;--dl:0.90s;--z:0.55;--bd:6.2s;--amp:0.38cqw;--rr:2.8deg;--bo:-3.0s"><img src="/img/hero/i13.webp" alt="" width="71" height="72" decoding="async"></span>
+      <span class="ico" style="--l:14.000%;--lm:26.958%;--t:50.538%;--w:3.800%;--dxd:34.10cqw;--dy:0.35cqw;--dxm:21.14cqw;--r0:20deg;--dl:0.97s;--z:0.55;--bd:5.4s;--amp:0.65cqw;--rr:-3.4deg;--bo:-1.1s"><img src="/img/hero/i11.webp" alt="" width="76" height="74" decoding="async"></span>
+      <span class="ico sm" style="--l:16.250%;--lm:28.334%;--t:62.903%;--w:3.900%;--dxd:31.80cqw;--dy:-4.35cqw;--dxm:19.72cqw;--r0:-24deg;--dl:1.03s;--z:0.55;--bd:4.9s;--amp:0.48cqw;--rr:-2.3deg;--bo:-2.8s"><img src="/img/hero/i14.webp" alt="" width="78" height="78" decoding="async"></span>
+      <span class="ico sm" style="--l:25.850%;--lm:34.390%;--t:48.118%;--w:3.350%;--dxd:22.48cqw;--dy:1.30cqw;--dxm:13.93cqw;--r0:16deg;--dl:1.09s;--z:0.55;--bd:5.5s;--amp:0.60cqw;--rr:-3.1deg;--bo:-2.6s"><img src="/img/hero/i10.webp" alt="" width="67" height="72" decoding="async"></span>
+      <span class="ico sm" style="--l:80.650%;--lm:68.385%;--t:19.892%;--w:3.250%;--dxd:-32.27cqw;--dy:11.88cqw;--dxm:-20.01cqw;--r0:28deg;--dl:1.16s;--z:0.55;--bd:7.2s;--amp:0.66cqw;--rr:3.4deg;--bo:-0.5s"><img src="/img/hero/i02.webp" alt="" width="65" height="69" decoding="async"></span>
+      <span class="ico sm" style="--l:72.150%;--lm:63.116%;--t:65.591%;--w:3.250%;--dxd:-23.77cqw;--dy:-4.90cqw;--dxm:-14.74cqw;--r0:-17deg;--dl:1.23s;--z:0.55;--bd:6.2s;--amp:0.36cqw;--rr:-2.0deg;--bo:-0.0s"><img src="/img/hero/i15.webp" alt="" width="65" height="60" decoding="async"></span>
+      </div>
+      <img class="per" src="/img/hero/person.webp" alt="" aria-hidden="true" width="1061" height="715" style="left:23.000%;top:3.898%;width:53.050%">
+    </div>
+  </div>
+  <div class="icopy">
+    <ul class="iroles"><li data-t="iR1">Creative Director</li><li data-t="iR2">Video Editing</li><li data-t="iR3">Motion Graphics</li></ul>
+    <p class="itag"><span data-t="iT1">Where creativity meets passion</span> <span data-t="iT2">and vision becomes reality</span></p>
+  </div>
+  <script>document.getElementById('intro').classList.add('wait')</script>
+</section>
 
 <header class="band" id="top">
   <div class="wrap">
@@ -481,6 +547,7 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
 "ogDesc":"ريلز وإعلانات وإكسبلينر وموشن. شوف الشو ريل وشغل العملا.",
 "nFeat":"أبرز المشاريع","nCol":"كولاج","nWork":"الأعمال",
 "colKick":"وثائقيات بتحكي قصة","colT1":"كولاج","colT2":"آرت","colSub":"قصص تاريخية بصوت راوي لقناة «بنان»، معمولة بالكولاج الورق. الشوريل محتفظ بصوت الراوي والساوند ديزاين الأصلي، ومن كل قصة أقوى لحظة فيها.","colR1":"مونتاج","colR2":"تحريك كولاج","colR3":"ساوند إفكتس","colR4":"16:9 و 9:16","colList":"القصص اللي في الشوريل","nSvc":"الخدمات","nFaq":"أسئلة","nContact":"تواصل",
+"heroAlt":"محمد إسماعيل في الاستوديو","iR1":"مخرج إبداعي","iR2":"مونتاج فيديو","iR3":"موشن جرافيك","iT1":"هنا الإبداع بيقابل الشغف،","iT2":"والفكرة بتتحول لحقيقة",
 "avail":"متاح لشغل فري لانس","name":"محمد إسماعيل",
 "lead":"مونتير ريلز وإعلانات وإكسبلينر وموشن جرافيك، بالعربي والإنجليزي. توك هيد يشد الانتباه، وإعلانات تبيع، ومونتاج مبني على الحكاية.",
 "hire":"ابدأ مشروعك","see":"شوف الشغل","sndOn":"شغّل الصوت",
@@ -518,6 +585,27 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
 </script>
 <script>
 {
+// intro: start the icons once every layer is decoded; icons drift against the pointer; pause off-screen
+const intro = document.getElementById('intro');
+if (intro) {
+  const go = () => intro.classList.remove('wait');
+  Promise.all([...intro.querySelectorAll('img')].map(im => im.decode ? im.decode().catch(() => {}) : 0)).then(go);
+  setTimeout(go, 2500);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(pointer: fine)').matches) {
+    let raf = 0, ex = 0, ey = 0;
+    intro.addEventListener('pointermove', e => {
+      ex = e.clientX; ey = e.clientY;
+      if (!raf) raf = requestAnimationFrame(() => {
+        raf = 0;
+        const r = intro.getBoundingClientRect();
+        intro.style.setProperty('--px', ((ex - r.left) / r.width * 2 - 1).toFixed(3));
+        intro.style.setProperty('--py', ((ey - r.top) / r.height * 2 - 1).toFixed(3));
+      });
+    });
+    intro.addEventListener('pointerleave', () => { intro.style.setProperty('--px', 0); intro.style.setProperty('--py', 0); });
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => intro.classList.toggle('off', !es[0].isIntersecting)).observe(intro);
+}
 const AR = document.documentElement.lang === 'ar', i = AR ? 1 : 0;
 const B = 'https://www.behance.net/gallery/';
 // id, slug, image, title, [sub en, sub ar], tags, clip
