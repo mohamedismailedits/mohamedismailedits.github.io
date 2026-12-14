@@ -89,6 +89,33 @@ nav .links a#lang{display:inline-flex;align-items:center;min-height:40px;padding
 .badge{position:absolute;inset-inline-start:14px;bottom:14px;width:54px;height:54px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 .badge::before{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;margin-left:4px}
 
+#collage{color-scheme:light;color:#1b1b1b;background:linear-gradient(rgba(0,0,0,.04) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(0,0,0,.04) 1px,transparent 1px) 0 0/40px 40px,#eceedd}
+#collage .colhead{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+#collage .kick{margin:0 0 10px;color:#b34700;font-weight:700;font-size:15px;letter-spacing:.04em}
+#collage h2 .torn{display:inline-block;background:var(--acc);color:#fff;padding:.02em .22em .06em;transform:rotate(-1.5deg);clip-path:polygon(0 7%,6% 0,13% 6%,21% 1%,29% 7%,37% 0,46% 6%,55% 1%,63% 7%,72% 0,80% 6%,88% 1%,95% 7%,100% 2%,100% 93%,94% 100%,86% 94%,78% 99%,70% 93%,61% 100%,52% 94%,43% 99%,35% 93%,26% 100%,17% 94%,9% 99%,3% 93%,0 98%)}
+#collage .sub{color:#4a4a42}
+#collage .role{margin:0}
+#collage .role li{border-color:#c4c4ad;color:#2c2c28}
+.colv{position:relative;margin:34px 0 0;padding:10px;background:#fffdf3;box-shadow:0 22px 50px rgba(70,60,20,.22);transform:rotate(-.35deg)}
+.colv::before,.colv::after{content:"";position:absolute;top:-14px;width:120px;height:30px;background:rgba(255,236,200,.75);box-shadow:0 1px 3px rgba(0,0,0,.12);z-index:1}
+.colv::before{left:8%;transform:rotate(-4deg)}
+.colv::after{right:8%;transform:rotate(3deg)}
+.colv video{width:100%;height:auto;aspect-ratio:16/9;background:#000}
+#collage .clist{margin:30px 0 0;font-weight:700;font-size:15px;color:#4a4a42}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:12px 0 0}
+.tags li{background:#fffdf3;padding:6px 14px;font-size:15px;font-weight:600;box-shadow:0 2px 6px rgba(60,50,20,.12);border-inline-start:4px solid var(--acc)}
+.tags li:nth-child(3n+1){transform:rotate(-1deg)}
+.tags li:nth-child(3n+2){transform:rotate(.8deg)}
+.tags li span{font-family:Cairo,sans-serif}
+.tags li small{color:#77776a;font-weight:500;font-size:13px;margin-inline-start:8px}
+@media (max-width:600px){
+  .tags{gap:8px}
+  .tags li{font-size:14px;padding:4px 10px}
+  html[lang=ar] .tags small{display:none}
+  html[lang=en] .tags span{display:none}
+  html[lang=en] .tags small{margin:0;color:#1b1b1b;font-size:14px;font-weight:600}
+  .colv::before,.colv::after{width:80px;height:24px;top:-11px}
+}
 #raw,#services{background:var(--bg2)}
 .ba{display:grid;grid-template-columns:minmax(0,3.16fr) 40px minmax(0,1fr);gap:16px;align-items:center;margin-top:32px}
 .ba figure{margin:0}
@@ -212,6 +239,7 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
     <a class="logo" href="#top"><svg><use href="#mi"/></svg>Mohamed Ismail</a>
     <div class="links">
       <a href="#featured" data-t="nFeat">Featured</a>
+      <a href="#collage" data-t="nCol">Collage</a>
       <a href="#work" data-t="nWork">Work</a>
       <a href="#services" data-t="nSvc">Services</a>
       <a href="#faq" data-t="nFaq">FAQ</a>
@@ -259,6 +287,48 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
     <h2 data-t="fTitle">Featured projects</h2>
     <p class="sub" data-t="fSub">Three projects that show the range: a medical brand, a B2B talking-head series and a food promo.</p>
     <div class="cases" id="cases"></div>
+  </div>
+</section>
+
+<section class="band" id="collage">
+  <div class="wrap">
+    <div class="colhead">
+      <div>
+        <p class="kick" data-t="colKick">Documentary storytelling</p>
+        <h2><span data-t="colT1">Collage</span> <span class="torn" data-t="colT2">Art</span></h2>
+        <p class="sub" data-t="colSub">Narrated history stories for the Banan channel, told with paper collage. The reel keeps the original narration and sound design, with one strong moment from each story.</p>
+      </div>
+      <ul class="role">
+        <li data-t="colR1">Editing</li><li data-t="colR2">Collage animation</li><li data-t="colR3">Sound effects</li><li data-t="colR4">16:9 and 9:16</li>
+      </ul>
+    </div>
+    <figure class="colv">
+      <video id="colv" poster="/collage/poster.jpg" controls playsinline preload="none" width="1920" height="1080" aria-label="Collage Art reel"></video>
+    </figure>
+    <p class="clist" data-t="colList">Stories in the reel</p>
+    <ul class="tags" id="ctags">
+      <li><span lang="ar">بيت الحذاء</span><small lang="en">The shoe house</small></li>
+      <li><span lang="ar">حرب الجليد</span><small lang="en">Miracle on Ice</small></li>
+      <li><span lang="ar">جزيرة البركان</span><small lang="en">White Island</small></li>
+      <li><span lang="ar">لوحة دوق ويلينغتون</span><small lang="en">The Duke&#x27;s portrait</small></li>
+      <li><span lang="ar">ليلى خالد</span><small lang="en">Leila Khaled</small></li>
+      <li><span lang="ar">المصارعة بالزيت</span><small lang="en">Oil wrestling</small></li>
+      <li><span lang="ar">سرقة هاتون جاردن</span><small lang="en">Hatton Garden heist</small></li>
+      <li><span lang="ar">الرجل على السلك</span><small lang="en">Man on Wire</small></li>
+      <li><span lang="ar">مجاعة البطاطس</span><small lang="en">The potato famine</small></li>
+      <li><span lang="ar">كارثة هيلزبره</span><small lang="en">Hillsborough</small></li>
+      <li><span lang="ar">تصوير الموتى</span><small lang="en">Post-mortem photography</small></li>
+      <li><span lang="ar">التبت</span><small lang="en">Tibet</small></li>
+      <li><span lang="ar">الخبز الأسود</span><small lang="en">Black bread</small></li>
+      <li><span lang="ar">إنقاذ كهف تايلاند</span><small lang="en">Thai cave rescue</small></li>
+      <li><span lang="ar">حرب اليمن</span><small lang="en">Yemen war</small></li>
+      <li><span lang="ar">الهوليجانز</span><small lang="en">Football hooligans</small></li>
+      <li><span lang="ar">آن فرانك</span><small lang="en">Anne Frank</small></li>
+      <li><span lang="ar">كارثة هيسل</span><small lang="en">Heysel 1985</small></li>
+      <li><span lang="ar">فان جوخ</span><small lang="en">Van Gogh</small></li>
+      <li><span lang="ar">مانوج كومار</span><small lang="en">12th Fail</small></li>
+      <li><span lang="ar">الكلب بوبي</span><small lang="en">Greyfriars Bobby</small></li>
+    </ul>
   </div>
 </section>
 
@@ -409,7 +479,8 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
 "uAr":"https://mohamedismailedits.github.io/ar/",
 "ogTitle":"محمد إسماعيل — مونتير فيديو",
 "ogDesc":"ريلز وإعلانات وإكسبلينر وموشن. شوف الشو ريل وشغل العملا.",
-"nFeat":"أبرز المشاريع","nWork":"الأعمال","nSvc":"الخدمات","nFaq":"أسئلة","nContact":"تواصل",
+"nFeat":"أبرز المشاريع","nCol":"كولاج","nWork":"الأعمال",
+"colKick":"وثائقيات بتحكي قصة","colT1":"كولاج","colT2":"آرت","colSub":"قصص تاريخية بصوت راوي لقناة «بنان»، معمولة بالكولاج الورق. الشوريل محتفظ بصوت الراوي والساوند ديزاين الأصلي، ومن كل قصة أقوى لحظة فيها.","colR1":"مونتاج","colR2":"تحريك كولاج","colR3":"ساوند إفكتس","colR4":"16:9 و 9:16","colList":"القصص اللي في الشوريل","nSvc":"الخدمات","nFaq":"أسئلة","nContact":"تواصل",
 "avail":"متاح لشغل فري لانس","name":"محمد إسماعيل",
 "lead":"مونتير ريلز وإعلانات وإكسبلينر وموشن جرافيك، بالعربي والإنجليزي. توك هيد يشد الانتباه، وإعلانات تبيع، ومونتاج مبني على الحكاية.",
 "hire":"ابدأ مشروعك","see":"شوف الشغل","sndOn":"شغّل الصوت",
@@ -524,6 +595,39 @@ snd.addEventListener('click', () => {
   snd.textContent = s(v.muted ? 'sndOn' : 'sndOff');
 });
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
+
+// collage reel: HLS (native in Safari, hls.js elsewhere), fetched only near the section
+const cv = document.getElementById('colv');
+if (cv) {
+  const SRC = '/collage/reel.m3u8';
+  let ready = false;
+  const ready2 = () => {
+    if (ready) return; ready = true;
+    if (cv.canPlayType('application/vnd.apple.mpegurl')) {
+      const want = !cv.paused;
+      cv.src = SRC;
+      if (want) cv.play().catch(() => {});
+      return;
+    }
+    const sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js';
+    sc.onload = () => {
+      if (!window.Hls || !Hls.isSupported()) return;
+      const want = !cv.paused;  // play was pressed before the library arrived
+      const h = new Hls({ autoStartLoad: false, capLevelToPlayerSize: true });
+      h.loadSource(SRC); h.attachMedia(cv);
+      if (want) { h.startLoad(); cv.play().catch(() => {}); }
+      else cv.addEventListener('play', () => h.startLoad(), { once: true });
+    };
+    document.head.appendChild(sc);
+  };
+  cv.addEventListener('play', ready2);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); ready2(); } }, { rootMargin: '600px' });
+    io.observe(cv);
+  } else ready2();
+  cv.addEventListener('play', () => { if (!v.paused) { v.pause(); } });
+}
 
 // video player
 const dlg = document.getElementById('player'), pv = document.getElementById('pv');
