@@ -16,12 +16,14 @@
 <meta property="og:url" data-arc="uAr" content="https://mohamedismailedits.github.io/">
 <meta property="og:title" data-arc="ogTitle" content="Mohamed Ismail — Video Editor">
 <meta property="og:description" data-arc="ogDesc" content="Reels, ads, explainers and motion. Watch the 2026 showreel and selected client work.">
-<meta property="og:image" content="https://mohamedismailedits.github.io/img/share.jpg">
+<meta property="og:image" data-arc="ogImg" content="https://mohamedismailedits.github.io/img/share-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b1b1b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='44 26 72 96'%3E%3Crect x='44' y='26' width='72' height='96' rx='10' fill='%231b1b1b'/%3E%3Cpath fill='%23fff' d='M96.4 61.88V72.13L110.72 52.22V39.99H86.64L80.08 87.78L73.51 39.99H49.61V118.34H63.75V61.88L71.39 106.9L94.3 75.06Z M96.4 118.34H110.72V60.94L96.4 80.85Z M73.33 118.34H87.37L92.5 86.28L72.59 113.96Z'/%3E%3Ccircle fill='%23ff6a02' cx='103.26' cy='32.17' r='5.38'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Mohamed Ismail","alternateName":"محمد إسماعيل","url":"https://mohamedismailedits.github.io/","image":"https://mohamedismailedits.github.io/img/share.jpg","jobTitle":"Video Editor","email":"mailto:soom3a1@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Beni Suef","addressCountry":"EG"},"knowsAbout":["Video editing","Short-form reels","Video ads","Explainer videos","Motion graphics","Premiere Pro","After Effects"],"sameAs":["https://www.behance.net/soom3a1","https://www.linkedin.com/in/mohamed-ahmed-02a6a02a3","https://www.instagram.com/mohamed_ismail_vi/"]}
+{"@context":"https://schema.org","@type":"Person","name":"Mohamed Ismail","alternateName":"محمد إسماعيل","url":"https://mohamedismailedits.github.io/","image":"https://mohamedismailedits.github.io/img/share-en.jpg","jobTitle":"Video Editor","email":"mailto:soom3a1@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Beni Suef","addressCountry":"EG"},"knowsAbout":["Video editing","Short-form reels","Video ads","Explainer videos","Motion graphics","Premiere Pro","After Effects"],"sameAs":["https://www.behance.net/soom3a1","https://www.linkedin.com/in/mohamed-ahmed-02a6a02a3","https://www.instagram.com/mohamed_ismail_vi/"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +55,7 @@ nav .links a{text-decoration:none;color:var(--mute);padding:10px 12px;border-rad
 nav .links a:hover{color:var(--ink)}
 nav .links a#lang{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font:600 15px Cairo,Inter,sans-serif;margin-inline-start:6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;text-decoration:none;font:600 16px var(--body);border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#1b1b1b}
 .btn:hover{filter:brightness(1.1)}
 
 /* intro: the photo, with the app icons flying out from behind */
@@ -75,19 +77,26 @@ nav .links a#lang{display:inline-flex;align-items:center;min-height:40px;padding
 .iroles li:first-child{color:#fff;font-weight:600}
 .itag{position:absolute;z-index:4;left:50%;translate:-50% 0;bottom:2.6cqw;margin:0;width:max-content;max-width:44cqw;text-align:center;font:500 max(11px,.8cqw)/1.45 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#f2f2f2;text-shadow:0 1px 10px rgba(0,0,0,.85);animation:iup .9s cubic-bezier(.2,.7,.2,1) 1.3s both}
 .itag span{display:block}
+.icta{position:absolute;z-index:4;inset-inline-end:2.5cqw;bottom:2.6cqw;display:flex;gap:10px;animation:iup .9s cubic-bezier(.2,.7,.2,1) 1.5s both}
+.icta .see{display:none}
+@media (max-width:1000px){.icta .wide{display:none}}
 html[lang=ar] .iroles{font-size:max(14px,1.3cqw)}
 html[lang=ar] .itag{letter-spacing:0;text-transform:none;font-size:max(13px,1.05cqw)}
 @media (max-width:700px){
   .intro{--ih:74vw}
   .ico{--dx:var(--dxm);left:var(--lm)}
   .ico.sm{display:none}
-  .icopy{padding:12px 16px 0;text-align:center}
+  .icopy{padding:12px max(5vw,16px) 0;text-align:center}
+  .icta{position:static;margin-top:16px}
+  .icta .btn{flex:1 1 0;padding:0 10px;white-space:nowrap}
+  .icta .see{display:inline-flex}
+  .hero .acts{display:none}  /* the same two buttons are already on the first screen */
   .iroles,.itag{position:static;translate:none;width:auto;max-width:none}
   .iroles{display:flex;justify-content:center;flex-wrap:wrap;gap:0 14px;font-size:14px}
   .itag{margin-top:4px;font-size:11.5px}
   html[lang=ar] .itag{font-size:13px}
 }
-@media (prefers-reduced-motion:reduce){.intro .stage,.ico img,.iroles,.itag{animation:none!important}.ico{transition:none}}
+@media (prefers-reduced-motion:reduce){.intro .stage,.ico img,.iroles,.itag,.icta{animation:none!important}.ico{transition:none}}
 
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
 .tag{color:var(--acc);font-weight:600;margin:0 0 14px;display:flex;align-items:center;gap:8px}
@@ -95,7 +104,7 @@ html[lang=ar] .itag{letter-spacing:0;text-transform:none;font-size:max(13px,1.05
 .lead{font-size:18px;color:#d6d6d6;max-width:34em;margin:18px 0 26px}
 .acts{display:flex;gap:12px;flex-wrap:wrap}
 .reel{position:relative;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.55);aspect-ratio:16/9}
-.reel video{width:100%;height:100%;object-fit:cover}
+.reel video{width:100%;height:100%;object-fit:cover;cursor:pointer}
 .reel button{position:absolute;inset-inline-end:14px;bottom:14px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(0,0,0,.7);color:#fff;font:600 14px var(--body);cursor:pointer}
 .stats{display:flex;gap:clamp(20px,4vw,56px);flex-wrap:wrap;margin-top:clamp(28px,4vw,48px);padding-top:24px;border-top:1px solid var(--line)}
 .stats div{font-size:14px;color:var(--mute)}
@@ -121,7 +130,7 @@ html[lang=ar] .itag{letter-spacing:0;text-transform:none;font-size:max(13px,1.05
 .more{color:var(--acc);font-weight:600;text-decoration:none}
 .links2{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}
 .badge{position:absolute;inset-inline-start:14px;bottom:14px;width:54px;height:54px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
-.badge::before{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.badge::before{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #1b1b1b;margin-left:4px}
 
 #collage{color-scheme:light;color:#1b1b1b;background:linear-gradient(rgba(0,0,0,.04) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(0,0,0,.04) 1px,transparent 1px) 0 0/40px 40px,#eceedd}
 #collage .colhead{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
@@ -141,7 +150,8 @@ html[lang=ar] .itag{letter-spacing:0;text-transform:none;font-size:max(13px,1.05
 .tags li:nth-child(3n+1){transform:rotate(-1deg)}
 .tags li:nth-child(3n+2){transform:rotate(.8deg)}
 .tags li span{font-family:Cairo,sans-serif}
-.tags li small{color:#77776a;font-weight:500;font-size:13px;margin-inline-start:8px}
+.tags li span,.tags li small{unicode-bidi:isolate}
+.tags li small{color:#68685c;font-weight:500;font-size:13px;margin-inline-start:8px}
 @media (max-width:600px){
   .tags{gap:8px}
   .tags li{font-size:14px;padding:4px 10px}
@@ -169,6 +179,12 @@ html[dir=rtl] .ba .arrow{transform:scaleX(-1)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
 .card{text-decoration:none;display:block;border-radius:14px;overflow:hidden;background:var(--card);transition:transform .25s}
 .card:hover{transform:translateY(-4px)}
+.moreb{display:none;width:100%;margin-top:22px}
+@media (max-width:700px){
+  .card.lead{order:-1}
+  .grid.cut .card:not(.lead){display:none}
+  .grid.cut + .moreb{display:flex}
+}
 .card .thumb{position:relative}
 .card img{width:100%;height:auto;aspect-ratio:808/632;object-fit:cover}
 .card .meta{padding:14px 16px 16px;display:flex;justify-content:space-between;gap:12px;align-items:start}
@@ -207,12 +223,13 @@ html[dir=rtl] .ba .arrow{transform:scaleX(-1)}
 .faq .more{display:inline-block;margin-top:18px}
 .about .cv{display:inline-block;margin-top:22px;font-size:17px}
 
-#contact{background:var(--acc);color:#fff}
+#contact{background:var(--acc);color:#1b1b1b}
+#contact > .two > div :focus-visible{outline-color:#1b1b1b}
 #contact .two{align-items:start}
 #contact .two > div > p{font-size:18px;max-width:30em;margin:12px 0 0}
 .mail{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
 .mail a{font-family:Anton,sans-serif;font-size:clamp(24px,3vw,34px);text-decoration:none;overflow-wrap:anywhere}
-.mail button,.social a{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:600 15px var(--body);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.mail button,.social a{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(27,27,27,.6);background:transparent;color:#1b1b1b;font:600 15px var(--body);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .social{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 form{background:#1b1b1b;color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
 label{display:grid;gap:6px;font-size:14px;color:var(--mute);font-weight:600}
@@ -231,7 +248,7 @@ html[dir=rtl] .ig{padding:12px 14px 12px 26px}
 .ig svg{width:40px;height:40px;flex:none}
 .ig b{display:block;font-size:18px;line-height:1.3}
 .ig small{display:block;font-size:14px;color:#555}
-#contact .two > div > p.or{font-size:15px;margin-top:26px;opacity:.85}
+#contact .two > div > p.or{font-size:15px;margin-top:26px}
 #contact .or + .mail{margin-top:6px}
 footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
@@ -311,6 +328,7 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
   <div class="icopy">
     <ul class="iroles"><li data-t="iR1">Creative Director</li><li data-t="iR2">Video Editing</li><li data-t="iR3">Motion Graphics</li></ul>
     <p class="itag"><span data-t="iT1">Where creativity meets passion</span> <span data-t="iT2">and vision becomes reality</span></p>
+    <div class="icta"><a class="btn main" href="https://ig.me/m/mohamed_ismail_vi" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ig"/></svg><span><span data-t="ic1">Message me</span><span class="wide">&nbsp;<span data-t="ic2">on Instagram</span></span></span></a><a class="btn see" href="#work" data-t="see">See the work</a></div>
   </div>
   <script>document.getElementById('intro').classList.add('wait')</script>
 </section>
@@ -328,7 +346,7 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
         </div>
       </div>
       <div class="reel">
-        <video id="reel" src="/showreel-web.mp4" poster="/img/showreel.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Showreel 2026"></video>
+        <video id="reel" src="/showreel-web.mp4" poster="/img/showreel-frame.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Showreel 2026"></video>
         <button id="snd" type="button" data-t="sndOn">Sound on</button>
       </div>
     </div>
@@ -422,9 +440,10 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
 <section class="band" id="work">
   <div class="wrap">
     <h2 data-t="wTitle">All work</h2>
-    <p class="sub" data-t="wSub">Projects marked ▶ play right here. Every project also opens in full on Behance.</p>
+    <p class="sub" data-t="wSub">Projects marked ▶ play right here. Most also open in full on Behance.</p>
     <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
     <div class="grid" id="grid"></div>
+    <button type="button" class="btn moreb" id="moreb"></button>
     <div class="ctaline">
       <p data-t="ctaQ">Like what you see?</p>
       <a class="btn main" href="https://ig.me/m/mohamed_ismail_vi" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#ig"/></svg><span data-t="ctaIg">Message me on Instagram</span></a>
@@ -543,11 +562,12 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
 "metaDesc":"محمد إسماعيل مونتير فيديو فري لانس من مصر: مونتاج ريلز وإعلانات وإكسبلينر وموشن جرافيك بالعربي والإنجليزي، لدكاترة ومدرسين وبراندات وأصحاب مشاريع. شوف الشو ريل والأعمال.",
 "loc":"ar_EG",
 "uAr":"https://mohamedismailedits.github.io/ar/",
+"ogImg":"https://mohamedismailedits.github.io/img/share-ar.jpg",
 "ogTitle":"محمد إسماعيل — مونتير فيديو",
 "ogDesc":"ريلز وإعلانات وإكسبلينر وموشن. شوف الشو ريل وشغل العملا.",
 "nFeat":"أبرز المشاريع","nCol":"كولاج","nWork":"الأعمال",
 "colKick":"وثائقيات بتحكي قصة","colT1":"كولاج","colT2":"آرت","colSub":"قصص تاريخية بصوت راوي لقناة «بنان»، معمولة بالكولاج الورق. الشوريل محتفظ بصوت الراوي والساوند ديزاين الأصلي، ومن كل قصة أقوى لحظة فيها.","colR1":"مونتاج","colR2":"تحريك كولاج","colR3":"ساوند إفكتس","colR4":"16:9 و 9:16","colList":"القصص اللي في الشوريل","nSvc":"الخدمات","nFaq":"أسئلة","nContact":"تواصل",
-"heroAlt":"محمد إسماعيل في الاستوديو","iR1":"مخرج إبداعي","iR2":"مونتاج فيديو","iR3":"موشن جرافيك","iT1":"هنا الإبداع بيقابل الشغف،","iT2":"والفكرة بتتحول لحقيقة",
+"heroAlt":"محمد إسماعيل في الاستوديو","ic1":"كلمني","ic2":"على إنستجرام","iR1":"مخرج إبداعي","iR2":"مونتاج فيديو","iR3":"موشن جرافيك","iT1":"هنا الإبداع بيقابل الشغف،","iT2":"والفكرة بتتحول لحقيقة",
 "avail":"متاح لشغل فري لانس","name":"محمد إسماعيل",
 "lead":"مونتير ريلز وإعلانات وإكسبلينر وموشن جرافيك، بالعربي والإنجليزي. توك هيد يشد الانتباه، وإعلانات تبيع، ومونتاج مبني على الحكاية.",
 "hire":"ابدأ مشروعك","see":"شوف الشغل","sndOn":"شغّل الصوت",
@@ -557,7 +577,7 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
 "rSub":"شركة مشروعك صوّرت ندوة 84 دقيقة مع المستشار محمد باوزير. اخترت أقوى الجمل من طول الندوة، زي الدقيقة 1:59 و6:07 و8:15 و50:01، وقطعتها في ريل 45 ثانية.",
 "rB":"قبل","rBs":"الفوتيج الخام من الكاميرا","rA":"بعد","rAs":"الريل النهائي، 45 ثانية",
 "r1":"اختيار اللحظات","r2":"القطع","r3":"كابشن واسم المتحدث","r4":"نصوص متحركة وصور",
-"wTitle":"كل الأعمال","wSub":"المشاريع اللي عليها ▶ بتشتغل هنا على طول، وكل مشروع بيفتح كامل على بيهانس.",
+"wTitle":"كل الأعمال","wSub":"المشاريع اللي عليها ▶ بتشتغل هنا على طول، ومعظمها بيفتح كامل على بيهانس.",
 "ctaQ":"عجبك الشغل؟","aTitle":"حكاية بالصورة، وقطعات نضيفة",
 "aBody":"أنا مونتير محترف من بني سويف، مصر. بعمل محتوى قصير لبراندات ودكاترة ومدرسين وأصحاب مشاريع في المنطقة كلها. الإيقاع والساوند والكابشن والموشن جرافيك بيتعملوا مرة واحدة، فالفيديو بيخلص جاهز للنشر.",
 "fa1":"مونتاج وموشن جرافيك","fa2b":"عربي وإنجليزي","fa2":"كابشن ونصوص على الشاشة","fa3b":"ساوند ديزاين","fa3":"مؤثرات ومزيكا ومكس نضيف","fa4b":"شغل أونلاين","fa4":"الفوتيج على درايف أو WeTransfer",
@@ -616,7 +636,7 @@ const P = [
   ['259728711','Nesour-El-Engineer-Eng-Karim-Nasser','karimnasser','Nesour El-Engineer — Eng. Karim Nasser',['Education talking-head reels','ريلز تعليمية توك هيد'],['education','talking'],'karimnasser'],
   ['259728413','Dr-Mohamed-Emad-Eldin-Cinematic-Medical-Reels','dremad','Dr. Mohamed Emad Eldin',['Cinematic medical reels','ريلز طبية سينمائية'],['medical','talking'],'dremad'],
   ['259728239','Orantec-ERP-Talking-Head-Series','orantec','Orantec — ERP Talking-Head Series',['Osama Ramadan, CEO','أسامة رمضان، المدير التنفيذي'],['talking'],'orantec'],
-  ['259728589','Mashroo3ak-Mohammed-Bawazir','mashroo3ak','Mashroo3ak × Mohammed Bawazir',['Ask-a-consultant reels and event promo','ريلز «اسأل استشاري» وبرومو إيفنت'],['talking','ads'],'mashroo3ak'],
+  ['','','mashroo3ak','Mashroo3ak × Mohammed Bawazir',['Ask-a-consultant reels and event promo','ريلز «اسأل استشاري» وبرومو إيفنت'],['talking','ads'],'mashroo3ak'],
   ['257527611','Podcast-Reel-Cost-of-Living-in-Lebanon','257527611','Cost of Living in Lebanon',['Podcast reel','ريل بودكاست'],['talking']],
   ['257119713','Education-Ads-SIA-Academy-Eng-Karim-Nasser','257119713','SIA Academy & Eng. Karim Nasser',['Education ads','إعلانات تعليمية'],['education','ads']],
   ['257119419','Sales-Campus-Talking-Head-Reels','257119419','Sales Campus',['Talking-head reels','ريلز توك هيد'],['talking'],'salescampus'],
@@ -641,6 +661,7 @@ const S = {
   watchCase: ['▶ Watch the video', '▶ شوف الفيديو'], viewCase: ['Full project on Behance ↗', 'المشروع كامل على بيهانس ↗'],
   roleL: ['My role', 'دوري'], sndOn: ['Sound on', 'شغّل الصوت'], sndOff: ['Sound off', 'اقفل الصوت'],
   copy: ['Copy email', 'انسخ الإيميل'], copied: ['Copied', 'اتنسخ'],
+  more: ['Show all # projects', 'شوف الـ # مشروع كلهم'],
   play: ['Play the video: ', 'شغّل فيديو: '],
   err: ['Please add your name, a valid email and a short brief.', 'اكتب اسمك وإيميل صحيح وبريف قصير.'],
   errIg: ['Please add your name and a short brief.', 'اكتب اسمك وبريف قصير.'],
@@ -649,11 +670,12 @@ const S = {
 };
 const s = k => S[k][i];
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const url = p => B + p[0] + '/' + p[1];
-let cur = 'all';
-try { const f = localStorage.getItem('mi-filter'); if (f && F.some(x => x[0] === f)) cur = f; } catch (e) {}
+const url = p => p[0] ? B + p[0] + '/' + p[1] : '/clips/' + p[6] + '.mp4';  // no Behance page: the clip itself
+let cur = 'all', all = false;
+const LEAD = new Set([1, 2, 3, 9, 14, 15]);  // first on phones: they play here and are not in Featured above
+try { localStorage.removeItem('mi-filter'); } catch (e) {}  // older versions remembered the filter
 
-const grid = document.getElementById('grid'), chips = document.getElementById('chips'), cases = document.getElementById('cases');
+const grid = document.getElementById('grid'), chips = document.getElementById('chips'), moreb = document.getElementById('moreb'), cases = document.getElementById('cases');
 function drawGrid() {
   chips.innerHTML = F.map(([k, l]) => {
     const n = k === 'all' ? P.length : P.filter(p => p[5].includes(k)).length;
@@ -661,17 +683,23 @@ function drawGrid() {
   }).join('');
   grid.innerHTML = P.map((p, n) => [p, n]).filter(([p]) => cur === 'all' || p[5].includes(cur)).map(([p, n]) => {
     const [, , img, t, sub, , clip] = p;
-    return `<a class="card" href="${url(p)}" target="_blank" rel="noopener"${clip ? ` data-p="${n}" aria-haspopup="dialog"` : ''}><div class="thumb"><img src="/img/${img}.jpg" alt="${esc(t)} — ${esc(sub[0])}" loading="lazy" width="808" height="632">${clip ? '<span class="badge" aria-hidden="true"></span>' : ''}</div><div class="meta"><div><h3 lang="en">${esc(t)}</h3><small>${esc(sub[i])}</small></div><span class="go">${esc(s(clip ? 'watch' : 'behance'))}</span></div></a>`;
+    return `<a class="card${cur === 'all' && LEAD.has(n) ? ' lead' : ''}" href="${url(p)}" target="_blank" rel="noopener"${clip ? ` data-p="${n}" aria-haspopup="dialog"` : ''}><div class="thumb"><img src="/img/${img}.jpg" alt="${esc(t)} — ${esc(sub[0])}" loading="lazy" width="808" height="632">${clip ? '<span class="badge" aria-hidden="true"></span>' : ''}</div><div class="meta"><div><h3 lang="en">${esc(t)}</h3><small>${esc(sub[i])}</small></div><span class="go">${esc(s(clip ? 'watch' : 'behance'))}</span></div></a>`;
   }).join('');
+  grid.classList.toggle('cut', cur === 'all' && !all);
 }
 cases.innerHTML = C.map(([n, kind, txt, role]) => {
   const p = P[n], t = p[3];
   return `<article class="case"><button type="button" class="pic" data-p="${n}" aria-label="${esc(s('play') + t)}"><img src="/img/${FR[n]}-frames.jpg" alt="" loading="lazy" width="1400" height="431"><span class="badge" aria-hidden="true"></span></button><div><p class="kind">${esc(kind[i])}</p><h3 lang="en">${esc(t)}</h3><p>${esc(txt[i])}</p><ul class="role" aria-label="${esc(s('roleL'))}">${role[i].map(r => `<li>${esc(r)}</li>`).join('')}</ul><div class="links2"><button type="button" class="btn main" data-p="${n}">${esc(s('watchCase'))}</button><a class="more" href="${url(p)}" target="_blank" rel="noopener">${esc(s('viewCase'))}</a></div></div></article>`;
 }).join('');
 drawGrid();
+moreb.textContent = s('more').replace('#', P.length);
+moreb.addEventListener('click', () => {
+  all = true; grid.classList.remove('cut');
+  const c = grid.querySelector('.card:not(.lead)'); if (c) c.focus({ preventScroll: true });
+});
 chips.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  cur = b.dataset.k; try { localStorage.setItem('mi-filter', cur); } catch (e) {}
+  cur = b.dataset.k;
   drawGrid();
 });
 
@@ -682,6 +710,8 @@ snd.addEventListener('click', () => {
   if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
   snd.textContent = s(v.muted ? 'sndOn' : 'sndOff');
 });
+// a tap on the picture does the same, and starts the reel where autoplay is blocked
+v.addEventListener('click', () => { if (v.paused && !v.muted) v.play().catch(() => {}); else snd.click(); });
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
 
 // collage reel: HLS (native in Safari, hls.js elsewhere), fetched only near the section
@@ -725,7 +755,7 @@ function openClip(n) {
   if (!clip || typeof dlg.showModal !== 'function') { window.open(url(p), '_blank', 'noopener'); return; }
   document.getElementById('pt').textContent = p[3];
   document.getElementById('ps').textContent = p[4][i];
-  const pb = document.getElementById('pb'); pb.href = url(p); pb.textContent = s('viewCase');
+  const pb = document.getElementById('pb'); pb.hidden = !p[0]; pb.href = url(p); pb.textContent = s('viewCase');
   pv.className = WIDE.has(clip) ? 'h' : 'v';
   pv.poster = '/clips/' + clip + '.jpg';
   pv.src = '/clips/' + clip + '.mp4';
