@@ -102,7 +102,7 @@ html[lang=ar] .itag{letter-spacing:0;text-transform:none;font-size:max(13px,1.05
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
 .tag{color:var(--acc);font-weight:600;margin:0 0 14px;display:flex;align-items:center;gap:8px}
 .tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc)}
-.lead{font-size:18px;color:#d6d6d6;max-width:34em;margin:18px 0 26px}
+p.lead{font-size:18px;color:#d6d6d6;max-width:34em;margin:18px 0 26px}
 .acts{display:flex;gap:12px;flex-wrap:wrap}
 .reel{position:relative;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.55);aspect-ratio:16/9}
 .reel video{width:100%;height:100%;object-fit:cover;cursor:pointer}
@@ -161,18 +161,15 @@ html[lang=ar] .itag{letter-spacing:0;text-transform:none;font-size:max(13px,1.05
   html[lang=en] .tags small{margin:0;color:#1b1b1b;font-size:14px;font-weight:600}
   .colv::before,.colv::after{width:80px;height:24px;top:-11px}
 }
-#raw,#services{background:var(--bg2)}
-.ba{display:grid;grid-template-columns:minmax(0,3.16fr) 40px minmax(0,1fr);gap:16px;align-items:center;margin-top:32px}
-.ba figure{margin:0}
-.ba video{width:100%;height:auto;border-radius:14px;background:#000}
-.ba .b4 video{aspect-ratio:16/9}
-.ba .af video{aspect-ratio:9/16}
-.ba figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
-.ba figcaption b{color:var(--ink);margin-inline-end:6px}
-.ba .arrow{font-size:30px;color:var(--acc);text-align:center;line-height:1}
-html[dir=rtl] .ba .arrow{transform:scaleX(-1)}
-#raw .role{margin-top:24px}
+#services{background:var(--bg2)}
 
+.folder h2{position:relative;display:inline-flex;align-items:center;gap:12px;margin:0;padding:12px 26px 10px 22px;background:var(--acc);color:#1b1b1b;font:700 clamp(22px,2.6vw,28px)/1.3 var(--body);letter-spacing:0;border-radius:16px 16px 0 0;vertical-align:bottom}
+html[dir=rtl] .folder h2{padding:8px 22px 6px 26px}
+.folder h2::after{content:"";position:absolute;bottom:0;inset-inline-end:-27px;width:28px;height:28px;background:radial-gradient(circle at 100% 0,transparent 27.5px,var(--acc) 28px)}
+html[dir=rtl] .folder h2::after{transform:scaleX(-1)}
+.folder h2 svg{width:28px;height:28px;fill:#1b1b1b;flex:none}
+.folder .grid{padding:clamp(14px,2vw,24px);background:var(--bg2);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:0 18px 18px}
+html[dir=rtl] .folder .grid{border-radius:18px 0 18px 18px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 28px}
 .chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 15px var(--body);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
@@ -298,7 +295,7 @@ dialog#feed{border:0;padding:0;margin:0;width:100%;height:100vh;height:100dvh;ma
 @keyframes fhint{0%,100%{opacity:0}8%,88%{opacity:1}}
 @media(max-height:480px){#fhint{bottom:110px}.finf{padding-top:40px}}
 
-@media(max-width:900px){.hero,.two,.case,.faq,.ba{grid-template-columns:minmax(0,1fr)}.hero .reel{order:-1}.case:nth-child(even) .pic{order:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.ba .af{max-width:340px;width:100%;margin-inline:auto}.ba .arrow,html[dir=rtl] .ba .arrow{transform:rotate(90deg)}}
+@media(max-width:900px){.hero,.two,.case,.faq{grid-template-columns:minmax(0,1fr)}.hero .reel{order:-1}.case:nth-child(even) .pic{order:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){nav .links a:not(.cta):not(#lang){display:none}form .row,.facts{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#fhint svg{animation:none}html{scroll-behavior:auto}.card,.case .pic img{transition:none}.card:hover{transform:none}.case .pic:hover img{transform:none}}
 </style>
@@ -401,10 +398,17 @@ dialog#feed{border:0;padding:0;margin:0;width:100%;height:100vh;height:100dvh;ma
   </ul>
 </div>
 
+<section class="band" id="estate">
+  <div class="wrap folder">
+    <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.500A2.500 2.500 0 0 1 4.500 4h4.700l2.300 2.500h8A2.500 2.500 0 0 1 22 9v8.500a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 17.500z"/></svg><span data-t="esT">Real estate</span></h2>
+    <div class="grid" id="fold"></div>
+  </div>
+</section>
+
 <section class="band" id="featured">
   <div class="wrap">
     <h2 data-t="fTitle">Featured projects</h2>
-    <p class="sub" data-t="fSub">Three projects that show the range: a medical brand, a B2B talking-head series and a food promo.</p>
+    <p class="sub" data-t="fSub">Two projects that show the range: a medical brand and a B2B talking-head series.</p>
     <div class="cases" id="cases"></div>
   </div>
 </section>
@@ -447,27 +451,6 @@ dialog#feed{border:0;padding:0;margin:0;width:100%;height:100vh;height:100dvh;ma
       <li><span lang="ar">الكلب بوبي</span><small lang="en">Greyfriars Bobby</small></li>
       <li><span lang="ar">بيت الحذاء</span><small lang="en">The shoe house</small></li>
       <li><span lang="ar">حرب اليمن</span><small lang="en">Yemen war</small></li>
-    </ul>
-  </div>
-</section>
-
-<section class="band" id="raw">
-  <div class="wrap">
-    <h2 data-t="rTitle">From raw footage to a finished reel</h2>
-    <p class="sub" data-t="rSub">Mashroo3ak recorded an 84-minute seminar with business consultant Mohammed Bawazir. I pulled the strongest lines from across the talk, including 1:59, 6:07, 8:15 and 50:01, and cut them into a 45-second reel.</p>
-    <div class="ba">
-      <figure class="b4">
-        <video src="/clips/before.mp4" poster="/clips/before.jpg" controls playsinline preload="none" width="1280" height="720"></video>
-        <figcaption><b data-t="rB">Before</b><span data-t="rBs">Raw camera footage</span></figcaption>
-      </figure>
-      <div class="arrow" aria-hidden="true">→</div>
-      <figure class="af">
-        <video src="/clips/after.mp4" poster="/clips/after.jpg" controls playsinline preload="none" width="720" height="1280"></video>
-        <figcaption><b data-t="rA">After</b><span data-t="rAs">Finished reel, 45 seconds</span></figcaption>
-      </figure>
-    </div>
-    <ul class="role">
-      <li data-t="r1">Picking the moments</li><li data-t="r2">Cutting</li><li data-t="r3">Captions and name title</li><li data-t="r4">Kinetic text and image inserts</li>
     </ul>
   </div>
 </section>
@@ -615,11 +598,8 @@ dialog#feed{border:0;padding:0;margin:0;width:100%;height:100vh;height:100dvh;ma
 "lead":"مونتير ريلز وإعلانات وإكسبلينر وموشن جرافيك، بالعربي والإنجليزي. توك هيد يشد الانتباه، وإعلانات تبيع، ومونتاج مبني على الحكاية.",
 "hire":"ابدأ مشروعك","see":"شوف الشغل","sndOn":"شغّل الصوت",
 "s1":"مشروع لعملاء","s2":"براند وصانع محتوى","s3":"مونتاج بالعربي والإنجليزي","s4":"وكمان 1:1 و 16:9",
-"cl":"اشتغلت مع","fTitle":"أبرز المشاريع","fSub":"تلات مشاريع بتوضح التنوع: براند طبي، وسلسلة توك هيد لشركة، وإعلان أكل.",
-"rTitle":"من الفوتيج الخام لريل جاهز",
-"rSub":"شركة مشروعك صوّرت ندوة 84 دقيقة مع المستشار محمد باوزير. اخترت أقوى الجمل من طول الندوة، زي الدقيقة 1:59 و6:07 و8:15 و50:01، وقطعتها في ريل 45 ثانية.",
-"rB":"قبل","rBs":"الفوتيج الخام من الكاميرا","rA":"بعد","rAs":"الريل النهائي، 45 ثانية",
-"r1":"اختيار اللحظات","r2":"القطع","r3":"كابشن واسم المتحدث","r4":"نصوص متحركة وصور",
+"cl":"اشتغلت مع","fTitle":"أبرز المشاريع","fSub":"مشروعين بيوضحوا التنوع: براند طبي، وسلسلة توك هيد لشركة.",
+"esT":"عقارات",
 "wTitle":"كل الأعمال","wSub":"المشاريع اللي عليها ▶ بتشتغل هنا على طول، ومعظمها بيفتح كامل على بيهانس.",
 "ctaQ":"عجبك الشغل؟","aTitle":"حكاية بالصورة، وقطعات نضيفة",
 "aBody":"أنا مونتير محترف من بني سويف، مصر. بعمل محتوى قصير لبراندات ودكاترة ومدرسين وأصحاب مشاريع في المنطقة كلها. الإيقاع والساوند والكابشن والموشن جرافيك بيتعملوا مرة واحدة، فالفيديو بيخلص جاهز للنشر.",
@@ -673,7 +653,6 @@ const AR = document.documentElement.lang === 'ar', i = AR ? 1 : 0;
 const B = 'https://www.behance.net/gallery/';
 // id, slug, image, title, [sub en, sub ar], tags, clip
 const P = [
-  ['259728989','King-of-Kebda-Street-Food-Promo-Reel','kebda','King of Kebda',['Street-food promo reel','ريل دعائي لمطعم أكل شارع'],['ads'],'kebda'],
   ['259728899','Trikaya-Editing-Tricks-Explainer-(Ep-5)','trikaya','Trikaya — Editing Tricks Explainer',['Motion-graphics explainer, Ep. 5','إكسبلينر موشن جرافيك، الحلقة 5'],['explainers'],'trikaya'],
   ['259728855','Teachers-Reels-Education-Talking-Heads','teachers','Teachers Reels',['Math, history and science teachers','مدرسين رياضيات وتاريخ وعلوم'],['education','talking'],'teachers'],
   ['259728711','Nesour-El-Engineer-Eng-Karim-Nasser','karimnasser','Nesour El-Engineer — Eng. Karim Nasser',['Education talking-head reels','ريلز تعليمية توك هيد'],['education','talking'],'karimnasser'],
@@ -694,15 +673,14 @@ const P = [
   ['','','majan-ad','Majan Mall Ad',['Real-estate ad — Turath Development','إعلان عقاري — Turath Development'],['realestate','ads'],'majan-ad']
 ];
 const WIDE = new Set(['dental', 'jeeran-ad', 'majan-ad']);
-const NEW = [18, 17, 16];  // newest work first; the rest keep their order
-const ORDER = [...NEW, ...P.keys()].filter((n, j, a) => a.indexOf(n) === j);
+const FOLD = [17, 16, 15];  // the real-estate folder; these lead their own fields and close the full list
+const order = k => k === 'all' ? [...P.keys()] : [...FOLD, ...P.keys()].filter((n, j, a) => a.indexOf(n) === j);
 // featured: project index, kind, text, role chips (en / ar)
 const C = [
-  [4, ['Medical brand','براند طبي'], ['Medical awareness reels for Dr. Mohamed Emad Eldin, from a cinematic brand film to patient-story talking-head videos, keeping a medical topic clear and human.','ريلز توعية طبية لدكتور محمد عماد الدين، من فيلم براند سينمائي لفيديوهات توك هيد بحكايات المرضى، بحيث الموضوع الطبي يفضل واضح وقريب من الناس.'], [['Editing','Colour','Sound design','Captions','Archival-style graphics'],['مونتاج','تلوين','ساوند ديزاين','كابشن','جرافيك أرشيفي']]],
-  [5, ['B2B talking-head series','سلسلة توك هيد لشركة'], ['A talking-head series for Orantec, presented by CEO Osama Ramadan, on why growing companies need an ERP system. A single-camera talk turned into short, punchy reels.','سلسلة توك هيد لشركة Orantec بيقدمها المدير التنفيذي أسامة رمضان، عن ليه الشركات اللي بتكبر محتاجة نظام ERP. كلام قدام كاميرا واحدة اتحول لريلز قصيرة وسريعة.'], [['Editing','Pacing','Kinetic captions','B-roll','On-screen graphics'],['مونتاج','إيقاع','كابشن متحرك','B-roll','جرافيك على الشاشة']]],
-  [0, ['Food promo','إعلان أكل'], ['A promo reel for King of Kebda, an Egyptian street-food spot: fast cuts, sizzling close-ups, punchy sound design and bold captions built to make people hungry in the first seconds.','ريل دعائي لـ King of Kebda، محل أكل شارع مصري: قطعات سريعة، ولقطات قريبة للأكل وهو بيتعمل، وساوند ديزاين قوي، وكابشن عريض يجوّع الناس من أول ثواني.'], [['Editing','Sound design','Captions','Colour'],['مونتاج','ساوند ديزاين','كابشن','تلوين']]]
+  [3, ['Medical brand','براند طبي'], ['Medical awareness reels for Dr. Mohamed Emad Eldin, from a cinematic brand film to patient-story talking-head videos, keeping a medical topic clear and human.','ريلز توعية طبية لدكتور محمد عماد الدين، من فيلم براند سينمائي لفيديوهات توك هيد بحكايات المرضى، بحيث الموضوع الطبي يفضل واضح وقريب من الناس.'], [['Editing','Colour','Sound design','Captions','Archival-style graphics'],['مونتاج','تلوين','ساوند ديزاين','كابشن','جرافيك أرشيفي']]],
+  [4, ['B2B talking-head series','سلسلة توك هيد لشركة'], ['A talking-head series for Orantec, presented by CEO Osama Ramadan, on why growing companies need an ERP system. A single-camera talk turned into short, punchy reels.','سلسلة توك هيد لشركة Orantec بيقدمها المدير التنفيذي أسامة رمضان، عن ليه الشركات اللي بتكبر محتاجة نظام ERP. كلام قدام كاميرا واحدة اتحول لريلز قصيرة وسريعة.'], [['Editing','Pacing','Kinetic captions','B-roll','On-screen graphics'],['مونتاج','إيقاع','كابشن متحرك','B-roll','جرافيك على الشاشة']]]
 ];
-const FR = { 4: 'dremad', 5: 'orantec', 0: 'kebda' };
+const FR = { 3: 'dremad', 4: 'orantec' };
 const F = [['all',['All','الكل']],['talking',['Talking-head','توك هيد']],['ads',['Ads & promos','إعلانات']],['education',['Education','تعليم']],['medical',['Medical','طبي']],['realestate',['Real estate','عقارات']],['explainers',['Explainers & motion','إكسبلينر وموشن']]];
 const S = {
   watch: ['▶ Watch', '▶ شاهد'], behance: ['Behance ↗', 'بيهانس ↗'],
@@ -721,19 +699,21 @@ const s = k => S[k][i];
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url = p => p[0] ? B + p[0] + '/' + p[1] : '/clips/' + p[6] + '.mp4';  // no Behance page: the clip itself
 let cur = 'all', all = false;
-const LEAD = new Set([...NEW, 1, 2, 14]);  // first on phones: they play here and are not in Featured above
+const LEAD = new Set([0, 1, 2, 8, 13, 14]);  // first on phones: they play here and are not shown above
 try { localStorage.removeItem('mi-filter'); } catch (e) {}  // older versions remembered the filter
 
-const grid = document.getElementById('grid'), chips = document.getElementById('chips'), moreb = document.getElementById('moreb'), cases = document.getElementById('cases');
+const grid = document.getElementById('grid'), chips = document.getElementById('chips'), moreb = document.getElementById('moreb'), fold = document.getElementById('fold'), cases = document.getElementById('cases');
+function card(n, lead) {
+  const p = P[n], [, , img, t, sub, , clip] = p;
+  return `<a class="card${lead ? ' lead' : ''}" href="${url(p)}" target="_blank" rel="noopener"${clip ? ` data-p="${n}" aria-haspopup="dialog"` : ''}><div class="thumb"><img src="/img/${img}.jpg" alt="${esc(t)} — ${esc(sub[0])}" loading="lazy" width="808" height="632">${clip ? '<span class="badge" aria-hidden="true"></span>' : ''}</div><div class="meta"><div><h3 lang="en">${esc(t)}</h3><small>${esc(sub[i])}</small></div><span class="go">${esc(s(clip ? 'watch' : 'behance'))}</span></div></a>`;
+}
+fold.innerHTML = FOLD.map(n => card(n)).join('');
 function drawGrid() {
   chips.innerHTML = F.map(([k, l]) => {
     const n = k === 'all' ? P.length : P.filter(p => p[5].includes(k)).length;
     return `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${esc(l[i])}<span>${n}</span></button>`;
   }).join('');
-  grid.innerHTML = ORDER.map(n => [P[n], n]).filter(([p]) => cur === 'all' || p[5].includes(cur)).map(([p, n]) => {
-    const [, , img, t, sub, , clip] = p;
-    return `<a class="card${cur === 'all' && LEAD.has(n) ? ' lead' : ''}" href="${url(p)}" target="_blank" rel="noopener"${clip ? ` data-p="${n}" aria-haspopup="dialog"` : ''}><div class="thumb"><img src="/img/${img}.jpg" alt="${esc(t)} — ${esc(sub[0])}" loading="lazy" width="808" height="632">${clip ? '<span class="badge" aria-hidden="true"></span>' : ''}</div><div class="meta"><div><h3 lang="en">${esc(t)}</h3><small>${esc(sub[i])}</small></div><span class="go">${esc(s(clip ? 'watch' : 'behance'))}</span></div></a>`;
-  }).join('');
+  grid.innerHTML = order(cur).filter(n => cur === 'all' || P[n][5].includes(cur)).map(n => card(n, cur === 'all' && LEAD.has(n))).join('');
   grid.classList.toggle('cut', cur === 'all' && !all);
 }
 cases.innerHTML = C.map(([n, kind, txt, role]) => {
@@ -824,7 +804,7 @@ function openClip(n, kind) {
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-p]');
   if (!el || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
-  e.preventDefault(); openClip(+el.dataset.p, grid.contains(el) ? cur : 'all');
+  e.preventDefault(); openClip(+el.dataset.p, fold.contains(el) ? 'realestate' : grid.contains(el) ? cur : 'all');
 });
 document.getElementById('px').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
@@ -874,7 +854,7 @@ const eye = 'IntersectionObserver' in window && new IntersectionObserver(es => e
 }), { root: rail, threshold: .6 });
 function openFeed(n, kind) {
   // same order as the cards on a phone, starting from the one that was tapped
-  const pool = ORDER.filter(j => P[j][6] && (kind === 'all' || P[j][5].includes(kind))).sort((a, b) => LEAD.has(b) - LEAD.has(a));
+  const pool = order(kind).filter(j => P[j][6] && (kind === 'all' || P[j][5].includes(kind))).sort((a, b) => LEAD.has(b) - LEAD.has(a));
   const k = pool.indexOf(n);
   list = [...pool.slice(k), ...pool.slice(0, k)];
   heroWasPlaying = !v.paused;
@@ -913,9 +893,6 @@ feed.addEventListener('close', () => {
   if (history.state && history.state.feed) history.back();
   if (heroWasPlaying) v.play().catch(() => {});
 });
-// only one of the before/after videos plays at a time
-const ba = [...document.querySelectorAll('.ba video')];
-ba.forEach(x => x.addEventListener('play', () => { ba.forEach(o => { if (o !== x) o.pause(); }); if (!v.muted) { v.muted = true; snd.textContent = s('sndOn'); } }));
 
 // the language link remembers the choice
 const lb = document.getElementById('lang');
