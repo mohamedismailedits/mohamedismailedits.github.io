@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b1b1b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='44 26 72 96'%3E%3Crect x='44' y='26' width='72' height='96' rx='10' fill='%231b1b1b'/%3E%3Cpath fill='%23fff' d='M96.4 61.88V72.13L110.72 52.22V39.99H86.64L80.08 87.78L73.51 39.99H49.61V118.34H63.75V61.88L71.39 106.9L94.3 75.06Z M96.4 118.34H110.72V60.94L96.4 80.85Z M73.33 118.34H87.37L92.5 86.28L72.59 113.96Z'/%3E%3Ccircle fill='%23ff6a02' cx='103.26' cy='32.17' r='5.38'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Mohamed Ismail","alternateName":"محمد إسماعيل","url":"https://mohamedismailedits.github.io/","image":"https://mohamedismailedits.github.io/img/share-en.jpg","jobTitle":"Video Editor","email":"mailto:soom3a1@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Beni Suef","addressCountry":"EG"},"knowsAbout":["Video editing","Short-form reels","Video ads","Explainer videos","Motion graphics","Premiere Pro","After Effects"],"sameAs":["https://www.behance.net/soom3a1","https://www.linkedin.com/in/mohamed-ahmed-02a6a02a3","https://www.instagram.com/mohamed_ismail_vi/"]}
 </script>
@@ -263,9 +264,43 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
 #pv.v{height:min(calc(96dvh - 150px),calc((96vw - 28px) * 16 / 9),1100px);width:auto;aspect-ratio:9/16}
 #pv.h{width:min(calc(96vw - 28px),1000px);height:auto;aspect-ratio:16/9}
 
+/* phones and tablets: the clips as a full-screen feed, one swipe each */
+dialog#feed{border:0;padding:0;margin:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff;overflow:hidden}
+#rail{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+#rail::-webkit-scrollbar{display:none}
+.fsl{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.fsl video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.ftap{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ftap:focus-visible{outline-offset:-6px}
+.ftap::before{content:"";position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/44px no-repeat;opacity:0;transform:scale(1.25);transition:opacity .15s,transform .15s}
+.hold .ftap::before{opacity:1;transform:none}
+.fsl.busy::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;pointer-events:none;opacity:0;animation:fspin .9s linear infinite,fin .2s .5s forwards}
+.finf{position:absolute;inset-inline:0;bottom:0;padding:80px 16px calc(46px + env(safe-area-inset-bottom));padding-inline-end:80px;background:linear-gradient(transparent,rgba(0,0,0,.62) 45%,rgba(0,0,0,.86));pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.finf h3{font-family:var(--body);font-weight:700;font-size:18px;line-height:1.3;margin:0}
+.finf small{display:block;font-size:14px;color:#e6e6e6;margin-top:2px}
+.finf .more{display:inline-flex;align-items:center;min-height:44px;pointer-events:auto;font-size:15px}
+.fbar{-webkit-appearance:none;appearance:none;position:absolute;left:16px;right:16px;bottom:calc(8px + env(safe-area-inset-bottom));width:calc(100% - 32px);height:32px;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:linear-gradient(90deg,var(--acc) var(--p,0%),rgba(255,255,255,.35) var(--p,0%)) center/100% 3px no-repeat;cursor:pointer;touch-action:pan-y}
+.fbar::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--acc)}
+.fbar::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--acc)}
+.fbtn{position:absolute;z-index:2;inset-inline-end:14px;width:48px;height:48px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;touch-action:none}
+.fbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fx{top:12px}#fm{bottom:calc(56px + env(safe-area-inset-bottom))}
+#fm .no,#fm.off .yes{display:none}#fm.off .no{display:inline}
+#fm.off{background:var(--acc);color:#1b1b1b}
+#fnum{position:absolute;z-index:2;top:20px;inset-inline-start:16px;padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.55);font:600 14px/1.5 Inter,sans-serif;pointer-events:none}
+#fhint{position:absolute;z-index:2;left:0;right:0;bottom:190px;display:none;justify-items:center;gap:4px;pointer-events:none;opacity:0}
+#fhint span{padding:8px 18px;border-radius:999px;background:rgba(0,0,0,.72);font-weight:600;font-size:16px}
+#fhint svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8));animation:fup 1s ease-in-out infinite alternate}
+.hint #fhint{display:grid;animation:fhint 5s 1.2s both}
+@keyframes fspin{to{transform:rotate(1turn)}}
+@keyframes fin{to{opacity:1}}
+@keyframes fup{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
+@keyframes fhint{0%,100%{opacity:0}8%,88%{opacity:1}}
+@media(max-height:480px){#fhint{bottom:110px}.finf{padding-top:40px}}
+
 @media(max-width:900px){.hero,.two,.case,.faq,.ba{grid-template-columns:minmax(0,1fr)}.hero .reel{order:-1}.case:nth-child(even) .pic{order:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.ba .af{max-width:340px;width:100%;margin-inline:auto}.ba .arrow,html[dir=rtl] .ba .arrow{transform:rotate(90deg)}}
 @media(max-width:640px){nav .links a:not(.cta):not(#lang){display:none}form .row,.facts{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.case .pic img{transition:none}.card:hover{transform:none}.case .pic:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){#fhint svg{animation:none}html{scroll-behavior:auto}.card,.case .pic img{transition:none}.card:hover{transform:none}.case .pic:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -346,13 +381,13 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
         </div>
       </div>
       <div class="reel">
-        <video id="reel" src="/showreel-web.mp4" poster="/img/showreel-frame.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Showreel 2026"></video>
+        <video id="reel" poster="/img/showreel-frame.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Showreel 2026"><source src="/showreel-phone.mp4" type="video/mp4" media="(max-width:700px)"><source src="/showreel-web.mp4" type="video/mp4"></video>
         <button id="snd" type="button" data-t="sndOn">Sound on</button>
       </div>
     </div>
     <div class="stats">
       <div><b>15<span>+</span></b><span data-t="s1">Client projects</span></div>
-      <div><b>12</b><span data-t="s2">Brands and creators</span></div>
+      <div><b>13</b><span data-t="s2">Brands and creators</span></div>
       <div><b>AR · EN</b><span data-t="s3">Arabic and English edits</span></div>
       <div><b>9:16</b><span data-t="s4">Plus 1:1 and 16:9</span></div>
     </div>
@@ -362,7 +397,7 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
 <div class="clients" aria-label="Clients">
   <p data-t="cl">Edited for</p>
   <ul>
-    <li>Orantec</li><li>Dr. Mohamed Emad Eldin</li><li>Eng. Karim Nasser</li><li>Mashroo3ak</li><li>SIA Academy</li><li>Al-Omaraa</li><li>raqmee</li><li>Motken</li><li>Sales Campus</li><li>Al-Behairy Dental Clinic</li><li>Dr. Montaser Dessoki</li><li>King of Kebda</li>
+    <li>Orantec</li><li>Dr. Mohamed Emad Eldin</li><li>Eng. Karim Nasser</li><li>Mashroo3ak</li><li>SIA Academy</li><li>Al-Omaraa</li><li>Turath Development</li><li>raqmee</li><li>Motken</li><li>Sales Campus</li><li>Al-Behairy Dental Clinic</li><li>Dr. Montaser Dessoki</li><li>King of Kebda</li>
   </ul>
 </div>
 
@@ -556,6 +591,14 @@ dialog#player::backdrop{background:rgba(0,0,0,.84)}
   </div>
 </dialog>
 
+<dialog id="feed">
+  <button id="fx" class="fbtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div id="fnum"><span dir="ltr"></span></div>
+  <div id="rail"></div>
+  <button id="fm" class="fbtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.500 9.500z"/><path class="yes" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+  <div id="fhint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg><span></span></div>
+</dialog>
+
 <script type="application/json" id="ar-text">
 {
 "pTitle":"محمد إسماعيل — مونتير فيديو وريلز",
@@ -645,9 +688,14 @@ const P = [
   ['253591931','Villa-89-Real-Estate-Ad-(Al-Omaraa)','253591931','Villa 89',['Real-estate ad — Al-Omaraa','إعلان عقاري — الأمراء'],['realestate','ads']],
   ['253591471','Rent-Hike-Ad-Azura-Admin-Units-(Al-Omaraa)','253591471','Rent Hike Ad',['Azura admin units — Al-Omaraa','وحدات أزورا الإدارية — الأمراء'],['realestate','ads']],
   ['250278677','raqmee-SaaS-Explainer-Reels','250278677','raqmee',['SaaS explainer reels','ريلز إكسبلينر لبرنامج SaaS'],['explainers'],'raqmee'],
-  ['250216683','Al-Behairy-Dental-Clinic-Storytelling-Ads','250216683','Al-Behairy Dental Clinic',['Storytelling ads','إعلانات بالحكاية'],['medical','ads'],'dental']
+  ['250216683','Al-Behairy-Dental-Clinic-Storytelling-Ads','250216683','Al-Behairy Dental Clinic',['Storytelling ads','إعلانات بالحكاية'],['medical','ads'],'dental'],
+  ['','','jeeran-ad','Jeeran Mall Ad',['Real-estate ad — Turath Development','إعلان عقاري — Turath Development'],['realestate','ads'],'jeeran-ad'],
+  ['','','jeeran-reel','Jeeran Mall Reel',['Real-estate reel — Turath Development','ريل عقاري — Turath Development'],['realestate','ads'],'jeeran-reel'],
+  ['','','majan-ad','Majan Mall Ad',['Real-estate ad — Turath Development','إعلان عقاري — Turath Development'],['realestate','ads'],'majan-ad']
 ];
-const WIDE = new Set(['dental']);
+const WIDE = new Set(['dental', 'jeeran-ad', 'majan-ad']);
+const NEW = [18, 17, 16];  // newest work first; the rest keep their order
+const ORDER = [...NEW, ...P.keys()].filter((n, j, a) => a.indexOf(n) === j);
 // featured: project index, kind, text, role chips (en / ar)
 const C = [
   [4, ['Medical brand','براند طبي'], ['Medical awareness reels for Dr. Mohamed Emad Eldin, from a cinematic brand film to patient-story talking-head videos, keeping a medical topic clear and human.','ريلز توعية طبية لدكتور محمد عماد الدين، من فيلم براند سينمائي لفيديوهات توك هيد بحكايات المرضى، بحيث الموضوع الطبي يفضل واضح وقريب من الناس.'], [['Editing','Colour','Sound design','Captions','Archival-style graphics'],['مونتاج','تلوين','ساوند ديزاين','كابشن','جرافيك أرشيفي']]],
@@ -662,6 +710,7 @@ const S = {
   roleL: ['My role', 'دوري'], sndOn: ['Sound on', 'شغّل الصوت'], sndOff: ['Sound off', 'اقفل الصوت'],
   copy: ['Copy email', 'انسخ الإيميل'], copied: ['Copied', 'اتنسخ'],
   more: ['Show all # projects', 'شوف الـ # مشروع كلهم'],
+  swipe: ['Swipe up for the next one', 'اسحب لفوق للي بعده'], shut: ['Close', 'اقفل'], toggle: ['Play or pause', 'شغّل أو وقّف'], seek: ['Position in the video', 'مكانك في الفيديو'],
   play: ['Play the video: ', 'شغّل فيديو: '],
   err: ['Please add your name, a valid email and a short brief.', 'اكتب اسمك وإيميل صحيح وبريف قصير.'],
   errIg: ['Please add your name and a short brief.', 'اكتب اسمك وبريف قصير.'],
@@ -672,7 +721,7 @@ const s = k => S[k][i];
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url = p => p[0] ? B + p[0] + '/' + p[1] : '/clips/' + p[6] + '.mp4';  // no Behance page: the clip itself
 let cur = 'all', all = false;
-const LEAD = new Set([1, 2, 3, 9, 14, 15]);  // first on phones: they play here and are not in Featured above
+const LEAD = new Set([...NEW, 1, 2, 14]);  // first on phones: they play here and are not in Featured above
 try { localStorage.removeItem('mi-filter'); } catch (e) {}  // older versions remembered the filter
 
 const grid = document.getElementById('grid'), chips = document.getElementById('chips'), moreb = document.getElementById('moreb'), cases = document.getElementById('cases');
@@ -681,7 +730,7 @@ function drawGrid() {
     const n = k === 'all' ? P.length : P.filter(p => p[5].includes(k)).length;
     return `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${esc(l[i])}<span>${n}</span></button>`;
   }).join('');
-  grid.innerHTML = P.map((p, n) => [p, n]).filter(([p]) => cur === 'all' || p[5].includes(cur)).map(([p, n]) => {
+  grid.innerHTML = ORDER.map(n => [P[n], n]).filter(([p]) => cur === 'all' || p[5].includes(cur)).map(([p, n]) => {
     const [, , img, t, sub, , clip] = p;
     return `<a class="card${cur === 'all' && LEAD.has(n) ? ' lead' : ''}" href="${url(p)}" target="_blank" rel="noopener"${clip ? ` data-p="${n}" aria-haspopup="dialog"` : ''}><div class="thumb"><img src="/img/${img}.jpg" alt="${esc(t)} — ${esc(sub[0])}" loading="lazy" width="808" height="632">${clip ? '<span class="badge" aria-hidden="true"></span>' : ''}</div><div class="meta"><div><h3 lang="en">${esc(t)}</h3><small>${esc(sub[i])}</small></div><span class="go">${esc(s(clip ? 'watch' : 'behance'))}</span></div></a>`;
   }).join('');
@@ -691,6 +740,14 @@ cases.innerHTML = C.map(([n, kind, txt, role]) => {
   const p = P[n], t = p[3];
   return `<article class="case"><button type="button" class="pic" data-p="${n}" aria-label="${esc(s('play') + t)}"><img src="/img/${FR[n]}-frames.jpg" alt="" loading="lazy" width="1400" height="431"><span class="badge" aria-hidden="true"></span></button><div><p class="kind">${esc(kind[i])}</p><h3 lang="en">${esc(t)}</h3><p>${esc(txt[i])}</p><ul class="role" aria-label="${esc(s('roleL'))}">${role[i].map(r => `<li>${esc(r)}</li>`).join('')}</ul><div class="links2"><button type="button" class="btn main" data-p="${n}">${esc(s('watchCase'))}</button><a class="more" href="${url(p)}" target="_blank" rel="noopener">${esc(s('viewCase'))}</a></div></div></article>`;
 }).join('');
+function fromLink() {
+  const k = location.hash.slice(1);
+  if (k === 'all' || !F.some(f => f[0] === k)) return false;
+  cur = k; return true;
+}
+const toWork = () => document.getElementById('work').scrollIntoView({ behavior: 'instant' });
+if (fromLink()) { toWork(); addEventListener('load', toWork, { once: true }); }
+addEventListener('hashchange', () => { if (fromLink()) { drawGrid(); toWork(); } });
 drawGrid();
 moreb.textContent = s('more').replace('#', P.length);
 moreb.addEventListener('click', () => {
@@ -750,28 +807,110 @@ if (cv) {
 // video player
 const dlg = document.getElementById('player'), pv = document.getElementById('pv');
 let heroWasPlaying = false;
-function openClip(n) {
+function openClip(n, kind) {
   const p = P[n], clip = p[6];
   if (!clip || typeof dlg.showModal !== 'function') { window.open(url(p), '_blank', 'noopener'); return; }
+  if (TOUCH.matches && 'IntersectionObserver' in window) { openFeed(n, kind); return; }
   document.getElementById('pt').textContent = p[3];
   document.getElementById('ps').textContent = p[4][i];
   const pb = document.getElementById('pb'); pb.hidden = !p[0]; pb.href = url(p); pb.textContent = s('viewCase');
   pv.className = WIDE.has(clip) ? 'h' : 'v';
   pv.poster = '/clips/' + clip + '.jpg';
   pv.src = '/clips/' + clip + '.mp4';
-  heroWasPlaying = !v.paused; v.pause();
+  heroWasPlaying = !v.paused; if (heroWasPlaying) v.pause();
   dlg.showModal();
   pv.play().catch(() => {});
 }
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-p]');
   if (!el || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
-  e.preventDefault(); openClip(+el.dataset.p);
+  e.preventDefault(); openClip(+el.dataset.p, grid.contains(el) ? cur : 'all');
 });
 document.getElementById('px').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 dlg.addEventListener('close', () => {
   pv.pause(); pv.removeAttribute('src'); pv.load();
+  if (heroWasPlaying) v.play().catch(() => {});
+});
+
+// phones and tablets: the clips open as one full-screen feed; a swipe up shows the next one
+const TOUCH = matchMedia('(pointer:coarse),(max-width:700px)');
+const feed = document.getElementById('feed'), rail = document.getElementById('rail'), fm = document.getElementById('fm'), fx = document.getElementById('fx');
+let list = [], at = -1, hush = false, drag = null, swiped = false;
+try { swiped = !!localStorage.getItem('mi-swiped'); } catch (e) {}
+const clipAt = k => rail.children[k] && rail.children[k].firstElementChild;
+const fill = (k, near) => {
+  const x = clipAt(k); if (!x || x.hasAttribute('src')) return;
+  x.preload = near ? 'metadata' : 'auto';
+  x.src = '/clips/' + P[list[k]][6] + '.mp4';
+};
+const empty = x => { if (x.hasAttribute('src')) { x.pause(); x.removeAttribute('src'); x.load(); } };
+const mark = () => { fm.classList.toggle('off', hush); fm.setAttribute('aria-label', s(hush ? 'sndOn' : 'sndOff')); };
+function start(k) {
+  const x = clipAt(k); if (!x) return;
+  x.muted = hush;
+  x.play().catch(err => {
+    if (k !== at || err.name !== 'NotAllowedError') return;
+    if (hush) { rail.children[k].classList.remove('busy'); rail.children[k].classList.add('hold'); return; }
+    hush = true; mark(); start(k);  // the browser refused sound: play silent, the sound button turns orange
+  });
+}
+function show(k) {
+  if (k === at) return;
+  at = k;
+  [...rail.children].forEach((el, j) => {
+    const x = el.firstElementChild, far = Math.abs(j - k);
+    el.classList.remove('hold'); el.classList.toggle('busy', j === k);
+    if (far <= 2 && !x.poster) x.poster = '/clips/' + P[list[j]][6] + '.jpg';
+    if (far > 1) empty(x); else if (far) { x.pause(); if (x.readyState) x.currentTime = 0; }
+  });
+  document.querySelector('#fnum span').textContent = (k + 1) + ' / ' + list.length;
+  feed.setAttribute('aria-label', P[list[k]][3]);
+  if (k) { feed.classList.remove('hint'); swiped = true; try { localStorage.setItem('mi-swiped', 1); } catch (e) {} }
+  fill(k); start(k);
+}
+const eye = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && feed.open) show([...rail.children].indexOf(e.target));
+}), { root: rail, threshold: .6 });
+function openFeed(n, kind) {
+  // same order as the cards on a phone, starting from the one that was tapped
+  const pool = ORDER.filter(j => P[j][6] && (kind === 'all' || P[j][5].includes(kind))).sort((a, b) => LEAD.has(b) - LEAD.has(a));
+  const k = pool.indexOf(n);
+  list = [...pool.slice(k), ...pool.slice(0, k)];
+  heroWasPlaying = !v.paused;
+  document.querySelectorAll('video').forEach(x => { if (!x.paused) x.pause(); });
+  rail.innerHTML = list.map(j => {
+    const p = P[j];
+    return `<section class="fsl"><video playsinline loop preload="none"></video><button type="button" class="ftap" aria-label="${esc(s('toggle'))}"></button><div class="finf"><h3 lang="en">${esc(p[3])}</h3><small>${esc(p[4][i])}</small>${p[0] ? `<a class="more" href="${url(p)}" target="_blank" rel="noopener">${esc(s('viewCase'))}</a>` : ''}</div><input class="fbar" type="range" min="0" max="1000" value="0" step="1" dir="ltr" aria-label="${esc(s('seek'))}"></section>`;
+  }).join('');
+  rail.querySelectorAll('video').forEach(x => x.load());  // inside the tap: iPhones then let each one play with sound
+  at = -1; hush = false; mark();
+  feed.classList.toggle('hint', !swiped && list.length > 1);
+  feed.showModal(); rail.scrollTop = 0;
+  history.pushState({ feed: 1 }, '');  // the phone's back button closes the feed, not the site
+  show(0);
+  [...rail.children].forEach(el => eye.observe(el));
+}
+fx.setAttribute('aria-label', s('shut')); document.querySelector('#fhint span').textContent = s('swipe');
+fx.addEventListener('click', () => feed.close());
+fm.addEventListener('click', () => { hush = !hush; mark(); const x = clipAt(at); x.muted = hush; if (x.paused) start(at); });
+rail.addEventListener('click', e => { if (e.target.className !== 'ftap') return; const x = clipAt(at); if (x.paused) start(at); else x.pause(); });
+const on = (type, fn) => rail.addEventListener(type, e => { const x = clipAt(at); if (x && e.target === x) fn(x, x.parentElement); }, true);
+on('playing', (x, el) => {
+  el.classList.remove('busy', 'hold');
+  if (!(navigator.connection && navigator.connection.saveData)) fill(at + 1, true);  // only the start of the next one
+});
+on('waiting', (x, el) => el.classList.add('busy'));
+on('pause', (x, el) => { el.classList.remove('busy'); if (!drag) el.classList.add('hold'); });
+on('timeupdate', (x, el) => { if (drag || !x.duration) return; const b = el.lastElementChild, q = x.currentTime / x.duration; b.value = q * 1000; b.style.setProperty('--p', q * 100 + '%'); });
+rail.addEventListener('input', e => { const x = clipAt(at), b = e.target; drag = b; b.style.setProperty('--p', b.value / 10 + '%'); if (x.duration) x.currentTime = b.value / 1000 * x.duration; });
+rail.addEventListener('change', () => { drag = null; });
+document.addEventListener('visibilitychange', () => { if (document.hidden && feed.open) clipAt(at).pause(); });
+addEventListener('popstate', () => { if (feed.open) feed.close(); });
+feed.addEventListener('close', () => {
+  eye.disconnect(); drag = null; at = -1;
+  rail.querySelectorAll('video').forEach(empty); rail.innerHTML = '';
+  if (history.state && history.state.feed) history.back();
   if (heroWasPlaying) v.play().catch(() => {});
 });
 // only one of the before/after videos plays at a time
