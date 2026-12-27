@@ -628,8 +628,9 @@ const P = [
   ['','','majan-ad','Majan Mall Ad',['Real-estate ad — Turath Development','إعلان عقاري — Turath Development'],['realestate','ads'],'majan-ad']
 ];
 const WIDE = new Set(['dental', 'jeeran-ad', 'majan-ad']);
-const FOLD = [17, 16, 15];  // the real-estate folder; these lead their own fields and close the full list
-const order = k => k === 'all' ? [...P.keys()] : [...FOLD, ...P.keys()].filter((n, j, a) => a.indexOf(n) === j);
+const FOLD = [17, 16, 15];  // the real-estate folder: shown there only
+const REST = [...P.keys()].filter(n => !FOLD.includes(n));  // everything else: the All work list
+const inField = k => REST.filter(n => k === 'all' || P[n][5].includes(k));
 // featured: project index, kind, text, role chips (en / ar)
 const C = [
   [3, ['Medical brand','براند طبي'], ['Medical awareness reels for Dr. Mohamed Emad Eldin, from a cinematic brand film to patient-story talking-head videos, keeping a medical topic clear and human.','ريلز توعية طبية لدكتور محمد عماد الدين، من فيلم براند سينمائي لفيديوهات توك هيد بحكايات المرضى، بحيث الموضوع الطبي يفضل واضح وقريب من الناس.'], [['Editing','Colour','Sound design','Captions','Archival-style graphics'],['مونتاج','تلوين','ساوند ديزاين','كابشن','جرافيك أرشيفي']]],
@@ -665,10 +666,9 @@ function card(n, lead) {
 fold.innerHTML = FOLD.map(n => card(n)).join('');
 function drawGrid() {
   chips.innerHTML = F.map(([k, l]) => {
-    const n = k === 'all' ? P.length : P.filter(p => p[5].includes(k)).length;
-    return `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${esc(l[i])}<span>${n}</span></button>`;
+    return `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${esc(l[i])}<span>${inField(k).length}</span></button>`;
   }).join('');
-  grid.innerHTML = order(cur).filter(n => cur === 'all' || P[n][5].includes(cur)).map(n => card(n, cur === 'all' && LEAD.has(n))).join('');
+  grid.innerHTML = inField(cur).map(n => card(n, cur === 'all' && LEAD.has(n))).join('');
   grid.classList.toggle('cut', cur === 'all' && !all);
 }
 cases.innerHTML = C.map(([n, kind, txt, role]) => {
@@ -680,11 +680,11 @@ function fromLink() {
   if (k === 'all' || !F.some(f => f[0] === k)) return false;
   cur = k; return true;
 }
-const toWork = () => document.getElementById('work').scrollIntoView({ behavior: 'instant' });
+const toWork = () => document.getElementById(cur === 'realestate' ? 'estate' : 'work').scrollIntoView({ behavior: 'instant' });
 if (fromLink()) { toWork(); addEventListener('load', toWork, { once: true }); }
 addEventListener('hashchange', () => { if (fromLink()) { drawGrid(); toWork(); } });
 drawGrid();
-moreb.textContent = s('more').replace('#', P.length);
+moreb.textContent = s('more').replace('#', REST.length);
 moreb.addEventListener('click', () => {
   all = true; grid.classList.remove('cut');
   const c = grid.querySelector('.card:not(.lead)'); if (c) c.focus({ preventScroll: true });
@@ -759,7 +759,7 @@ function openClip(n, kind) {
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-p]');
   if (!el || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
-  e.preventDefault(); openClip(+el.dataset.p, fold.contains(el) ? 'realestate' : grid.contains(el) ? cur : 'all');
+  e.preventDefault(); openClip(+el.dataset.p, fold.contains(el) ? 'fold' : grid.contains(el) ? cur : 'all');
 });
 document.getElementById('px').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
@@ -809,7 +809,7 @@ const eye = 'IntersectionObserver' in window && new IntersectionObserver(es => e
 }), { root: rail, threshold: .6 });
 function openFeed(n, kind) {
   // same order as the cards on a phone, starting from the one that was tapped
-  const pool = order(kind).filter(j => P[j][6] && (kind === 'all' || P[j][5].includes(kind))).sort((a, b) => LEAD.has(b) - LEAD.has(a));
+  const pool = (kind === 'fold' ? [...FOLD] : inField(kind)).filter(j => P[j][6]).sort((a, b) => LEAD.has(b) - LEAD.has(a));
   const k = pool.indexOf(n);
   list = [...pool.slice(k), ...pool.slice(0, k)];
   heroWasPlaying = !v.paused;
