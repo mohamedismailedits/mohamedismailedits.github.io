@@ -184,6 +184,15 @@ html[dir=rtl] .folder .grid{border-radius:18px 0 18px 18px}
   .grid.cut + .moreb{display:flex}
 }
 .card .thumb{position:relative}
+.card .kick2{display:block;color:var(--acc);font-weight:600;font-size:14px;margin:0 0 4px}
+@media (min-width:701px){
+  .card.big{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;align-items:center}
+  .card.big .meta{flex-direction:column;justify-content:center;gap:22px;padding:24px clamp(24px,4vw,56px)}
+  .card.big .kick2{font-size:16px;margin-bottom:8px}
+  .card.big h3{font-size:clamp(26px,3vw,40px);line-height:1.15}
+  .card.big small{font-size:clamp(15px,1.3vw,18px);line-height:1.6;margin-top:10px;max-width:26em}
+  .card.big[data-p] .go{background:var(--acc);color:#1b1b1b;font-size:16px;padding:12px 24px;border-radius:999px}
+}
 .card img{width:100%;height:auto;aspect-ratio:808/632;object-fit:cover}
 .card .meta{padding:14px 16px 16px;display:flex;justify-content:space-between;gap:12px;align-items:start}
 .card h3{font-family:Inter,sans-serif;font-weight:600;font-size:17px;line-height:1.3}
@@ -679,12 +688,14 @@ const P = [
   ['250216683','Al-Behairy Dental Clinic',['Storytelling ads','إعلانات بالحكاية'],['medical','ads'],['dental', 'dental-2'],[0,0,0]],
   ['jeeran-ad','Jeeran Mall Ad',['Real-estate ad — Turath Development','إعلان عقاري — Turath Development'],['realestate','ads'],['jeeran-ad']],
   ['jeeran-reel','Jeeran Mall Reel',['Real-estate reel — Turath Development','ريل عقاري — Turath Development'],['realestate','ads'],['jeeran-reel']],
-  ['majan-ad','Majan Mall Ad',['Real-estate ad — Turath Development','إعلان عقاري — Turath Development'],['realestate','ads'],['majan-ad']]
+  ['majan-ad','Majan Mall Ad',['Real-estate ad — Turath Development','إعلان عقاري — Turath Development'],['realestate','ads'],['majan-ad']],
+  ['teachers-showreel','Teachers Showreel',['A full school day in 44 seconds','يوم دراسي كامل في 44 ثانية'],['education'],['teachers-showreel']]
 ];
 const WIDE = new Set(['dental', 'dental-2', 'villa89', 'renthike', 'jeeran-ad', 'majan-ad']);
 const FOLD = [17, 16, 15];  // the real-estate folder: shown there only
-const REST = [...P.keys()].filter(n => !FOLD.includes(n));  // everything else: the All work list
-const inField = k => REST.filter(n => k === 'all' || P[n][3].includes(k));
+const REEL = 18;  // the teachers' showreel: a wide card before the videos of the Education field, shown there only
+const REST = [...P.keys()].filter(n => !FOLD.includes(n) && n !== REEL);  // everything else: the All work list
+const inField = k => [...(k === 'education' ? [REEL] : []), ...REST.filter(n => k === 'all' || P[n][3].includes(k))];
 // featured: project index, kind, text, role chips (en / ar)
 const C = [
   [3, ['Medical brand','براند طبي'], ['Medical awareness reels for Dr. Mohamed Emad Eldin, from a cinematic brand film to patient-story talking-head videos, keeping a medical topic clear and human.','ريلز توعية طبية لدكتور محمد عماد الدين، من فيلم براند سينمائي لفيديوهات توك هيد بحكايات المرضى، بحيث الموضوع الطبي يفضل واضح وقريب من الناس.'], [['Editing','Colour','Sound design','Captions','Archival-style graphics'],['مونتاج','تلوين','ساوند ديزاين','كابشن','جرافيك أرشيفي']]],
@@ -693,7 +704,7 @@ const C = [
 const FR = { 3: ['dremad', [1, 0, 1, 0, 0, 1]], 4: ['orantec', [1, 0, 2, 0, 1, 2]] };  // the strip picture, and the video behind each of its frames
 const F = [['all',['All','الكل']],['talking',['Talking-head','توك هيد']],['ads',['Ads & promos','إعلانات']],['education',['Education','تعليم']],['medical',['Medical','طبي']],['realestate',['Real estate','عقارات']],['explainers',['Explainers & motion','إكسبلينر وموشن']]];
 const S = {
-  watch: ['▶ Watch', '▶ شاهد'], watch2: ['▶ 2 videos', '▶ فيديوهين'], watchN: ['▶ # videos', '▶ # فيديوهات'],
+  reel: ['Showreel', 'شو ريل'], watch: ['▶ Watch', '▶ شاهد'], watch2: ['▶ 2 videos', '▶ فيديوهين'], watchN: ['▶ # videos', '▶ # فيديوهات'],
   watchCase: ['▶ Watch the videos', '▶ شوف الفيديوهات'], nth: ['Video # of @', 'فيديو # من @'],
   roleL: ['My role', 'دوري'], sndOn: ['Sound on', 'شغّل الصوت'], sndOff: ['Sound off', 'اقفل الصوت'],
   copy: ['Copy email', 'انسخ الإيميل'], copied: ['Copied', 'اتنسخ'],
@@ -710,13 +721,13 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const url = p => '/clips/' + p[4][0] + '.mp4';
 const nth = (c, p) => p[4].length > 1 ? s('nth').replace('#', c + 1).replace('@', p[4].length) : '';
 let cur = 'all', all = false;
-const LEAD = new Set([0, 1, 2, 8, 13, 14]);  // first on phones: the ones not shown above
+const LEAD = new Set([REEL, 0, 1, 2, 8, 13, 14]);  // first on phones: the ones not shown above
 try { localStorage.removeItem('mi-filter'); } catch (e) {}  // older versions remembered the filter
 
 const grid = document.getElementById('grid'), chips = document.getElementById('chips'), moreb = document.getElementById('moreb'), fold = document.getElementById('fold'), cases = document.getElementById('cases');
 function card(n, lead) {
   const p = P[n], [img, t, sub, , clips] = p, k = clips.length;
-  return `<a class="card${lead ? ' lead' : ''}" href="${url(p)}" target="_blank" rel="noopener" data-p="${n}" aria-haspopup="dialog"><div class="thumb"><img src="/img/${img}.jpg" alt="${esc(t)} — ${esc(sub[0])}" loading="lazy" width="808" height="632"><span class="badge" aria-hidden="true"></span></div><div class="meta"><div><h3 lang="en">${esc(t)}</h3><small>${esc(sub[i])}</small></div><span class="go">${esc(k > 1 ? s(k > 2 ? 'watchN' : 'watch2').replace('#', k) : s('watch'))}</span></div></a>`;
+  return `<a class="card${lead ? ' lead' : ''}${n === REEL ? ' big' : ''}" href="${url(p)}" target="_blank" rel="noopener" data-p="${n}" aria-haspopup="dialog"><div class="thumb"><img src="/img/${img}.jpg" alt="${esc(t)} — ${esc(sub[0])}" loading="lazy" width="808" height="632"><span class="badge" aria-hidden="true"></span></div><div class="meta"><div>${n === REEL ? `<span class="kick2">${esc(s('reel'))}</span>` : ''}<h3 lang="en">${esc(t)}</h3><small>${esc(sub[i])}</small></div><span class="go">${esc(k > 1 ? s(k > 2 ? 'watchN' : 'watch2').replace('#', k) : s('watch'))}</span></div></a>`;
 }
 fold.innerHTML = FOLD.map(n => card(n)).join('');
 function drawGrid() {
